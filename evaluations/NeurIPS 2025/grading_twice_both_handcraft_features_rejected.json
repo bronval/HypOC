@@ -1,0 +1,241 @@
+{
+    "folds": {
+        "0": {
+            "spearman_correlation": 0.13431206130766488,
+            "auc_score": 0.5867914979757085,
+            "all": {
+                "n_papers_classified": 327,
+                "accuracy": 0.6605504587155964,
+                "precision": 0.78099173553719,
+                "recall": 0.7651821862348178,
+                "f1_score": 0.7730061349693251
+            },
+            "top_bottom_n": {
+                "n_papers_classified": 90,
+                "accuracy": 0.6111111111111112,
+                "precision": 0.8666666666666667,
+                "recall": 0.5735294117647058,
+                "f1_score": 0.6902654867256638
+            },
+            "baseline_all_rejected": {
+                "n_papers_classified": 327,
+                "accuracy": 0.24464831804281345,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1_score": 0.0
+            },
+            "baseline_random": {
+                "n_papers_classified": 327,
+                "accuracy": 0.6146788990825688,
+                "precision": 0.746938775510204,
+                "recall": 0.7408906882591093,
+                "f1_score": 0.7439024390243902
+            },
+            "baseline_llm": {
+                "n_papers_classified": 327,
+                "accuracy": 0.24770642201834864,
+                "precision": 1.0,
+                "recall": 0.004048582995951417,
+                "f1_score": 0.00806451612903226
+            }
+        },
+        "1": {
+            "spearman_correlation": 0.2118267190109589,
+            "auc_score": 0.5675271230826786,
+            "all": {
+                "n_papers_classified": 331,
+                "accuracy": 0.6253776435045317,
+                "precision": 0.7428571428571429,
+                "recall": 0.7489711934156379,
+                "f1_score": 0.7459016393442625
+            },
+            "top_bottom_n": {
+                "n_papers_classified": 90,
+                "accuracy": 0.6,
+                "precision": 0.8444444444444444,
+                "recall": 0.5671641791044776,
+                "f1_score": 0.6785714285714286
+            },
+            "baseline_all_rejected": {
+                "n_papers_classified": 331,
+                "accuracy": 0.26586102719033233,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1_score": 0.0
+            },
+            "baseline_random": {
+                "n_papers_classified": 331,
+                "accuracy": 0.6193353474320241,
+                "precision": 0.7349397590361446,
+                "recall": 0.7530864197530864,
+                "f1_score": 0.7439024390243902
+            },
+            "baseline_llm": {
+                "n_papers_classified": 331,
+                "accuracy": 0.2688821752265861,
+                "precision": 1.0,
+                "recall": 0.00411522633744856,
+                "f1_score": 0.00819672131147541
+            }
+        },
+        "2": {
+            "spearman_correlation": 0.13479641423720248,
+            "auc_score": 0.6484559402045633,
+            "all": {
+                "n_papers_classified": 330,
+                "accuracy": 0.6878787878787879,
+                "precision": 0.7959183673469388,
+                "recall": 0.7862903225806451,
+                "f1_score": 0.7910750507099391
+            },
+            "top_bottom_n": {
+                "n_papers_classified": 90,
+                "accuracy": 0.6333333333333333,
+                "precision": 0.9555555555555556,
+                "recall": 0.581081081081081,
+                "f1_score": 0.7226890756302521
+            },
+            "baseline_all_rejected": {
+                "n_papers_classified": 330,
+                "accuracy": 0.24848484848484848,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1_score": 0.0
+            },
+            "baseline_random": {
+                "n_papers_classified": 330,
+                "accuracy": 0.6242424242424243,
+                "precision": 0.75,
+                "recall": 0.75,
+                "f1_score": 0.75
+            },
+            "baseline_llm": {
+                "n_papers_classified": 330,
+                "accuracy": 0.2515151515151515,
+                "precision": 0.6666666666666666,
+                "recall": 0.008064516129032258,
+                "f1_score": 0.01593625498007968
+            }
+        }
+    },
+    "mean_scores": {
+        "spearman_correlation": {
+            "mean": 0.16031173151860875,
+            "std": 0.03642713367525945
+        },
+        "auc_score": {
+            "mean": 0.6009248537543168,
+            "std": 0.03451745615733586
+        },
+        "all": {
+            "n_papers_classified": {
+                "mean": 329.3333333333333,
+                "std": 1.699673171197595
+            },
+            "accuracy": {
+                "mean": 0.6579356300329721,
+                "std": 0.02558288827585747
+            },
+            "precision": {
+                "mean": 0.7732557485804238,
+                "std": 0.02234215010147965
+            },
+            "recall": {
+                "mean": 0.7668145674103669,
+                "std": 0.015279132864473226
+            },
+            "f1_score": {
+                "mean": 0.7699942750078422,
+                "std": 0.01856453157545052
+            }
+        },
+        "top_bottom_n": {
+            "n_papers_classified": {
+                "mean": 90.0,
+                "std": 0.0
+            },
+            "accuracy": {
+                "mean": 0.6148148148148148,
+                "std": 0.013857990321384957
+            },
+            "precision": {
+                "mean": 0.888888888888889,
+                "std": 0.04800548665487306
+            },
+            "recall": {
+                "mean": 0.5739248906500882,
+                "std": 0.005688429356637598
+            },
+            "f1_score": {
+                "mean": 0.6971753303091148,
+                "std": 0.018661924682135525
+            }
+        },
+        "baseline_all_rejected": {
+            "n_papers_classified": {
+                "mean": 329.3333333333333,
+                "std": 1.699673171197595
+            },
+            "accuracy": {
+                "mean": 0.25299806457266477,
+                "std": 0.009229358841429183
+            },
+            "precision": {
+                "mean": 0.0,
+                "std": 0.0
+            },
+            "recall": {
+                "mean": 0.0,
+                "std": 0.0
+            },
+            "f1_score": {
+                "mean": 0.0,
+                "std": 0.0
+            }
+        },
+        "baseline_random": {
+            "n_papers_classified": {
+                "mean": 329.3333333333333,
+                "std": 1.699673171197595
+            },
+            "accuracy": {
+                "mean": 0.6194188902523391,
+                "std": 0.0039047396774447352
+            },
+            "precision": {
+                "mean": 0.7439595115154495,
+                "std": 0.006499216616135482
+            },
+            "recall": {
+                "mean": 0.7479923693373985,
+                "std": 0.005177316056694462
+            },
+            "f1_score": {
+                "mean": 0.7459349593495935,
+                "std": 0.002874417809701415
+            }
+        },
+        "baseline_llm": {
+            "n_papers_classified": {
+                "mean": 329.3333333333333,
+                "std": 1.699673171197595
+            },
+            "accuracy": {
+                "mean": 0.25603458292002873,
+                "std": 0.00921672668400908
+            },
+            "precision": {
+                "mean": 0.8888888888888888,
+                "std": 0.15713484026367724
+            },
+            "recall": {
+                "mean": 0.005409441820810744,
+                "std": 0.001877618175663862
+            },
+            "f1_score": {
+                "mean": 0.010732497473529118,
+                "std": 0.0036800080337595475
+            }
+        }
+    }
+}

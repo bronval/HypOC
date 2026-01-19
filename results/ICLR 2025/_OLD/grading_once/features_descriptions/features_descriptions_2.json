@@ -1,0 +1,22 @@
+{
+    "Originality": "This feature measures the novelty and uniqueness of the paper's ideas and contributions",
+    "Novelty": "Measure of how novel and groundbreaking the paper's ideas and findings are",
+    "Impact": "The impact of the paper on the existing body of knowledge in its field",
+    "Methodology": "This feature represents the research approach or methods used in the scientific paper",
+    "Clarity": "This feature measures the paper's writing clarity and coherence",
+    "Relevance": "This feature measures the relevance of the scientific paper to the conference's topic and scope",
+    "Results": "Indicates the final outcome of the paper submission, either accepted or rejected",
+    "Evaluation": "This feature represents the overall evaluation score assigned to a scientific paper",
+    "Conclusion": "This feature measures the clarity and concision of the paper's conclusion",
+    "Contribution": "This feature measures the overall significance and impact of the research contribution in the paper",
+    "Comparison": "This feature represents the similarity between the paper's content and the conference's accepted papers",
+    "Limitations": "Description of the limitations in the paper that may impact its validity or applicability",
+    "Related Work": "This feature measures the relevance of cited papers to the submitted paper's research topic and contribution",
+    "Scalability": "The number of authors and institutions involved in the paper's research collaboration",
+    "Future Work": "This feature tracks the author's discussion of potential future research directions or studies they plan to conduct",
+    "Robustness": "This feature measures the paper's ability to withstand criticisms and revisions during the review process",
+    "Efficiency": "The ratio of paper quality to the amount of effort required for review",
+    "Significance": "The significance feature measures the overall importance and impact of a scientific paper's contribution to its field",
+    "Generalizability": "This feature measures the extent to which the research findings can be applied to a broader range of situations",
+    "Reproducibility": "This feature measures the clarity and detail of a paper's experimental methods to ensure reproducibility"
+}

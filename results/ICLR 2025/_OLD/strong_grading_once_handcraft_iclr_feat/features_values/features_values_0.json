@@ -1,0 +1,47 @@
+{
+    "Soundness": {
+        "description": "Evaluates whether the paper's methodology, experiments, and claims are technically correct and well-justified.",
+        "values": [
+            "Well-justified",
+            "Inadequate evaluation",
+            "Weak methodology",
+            "Flawed reasoning",
+            "Methodologically flawed",
+            "Well-justified claims",
+            "Flawed methodology",
+            "Inadequate justification",
+            "Technically sound",
+            "Unsound methodology"
+        ]
+    },
+    "Presentation": {
+        "description": "Evaluates how clearly the paper communicates its ideas, organization, writing quality, and accessibility to the reader.",
+        "values": [
+            "Poor clarity",
+            "Good writing quality",
+            "Good clarity",
+            "Excellent clarity",
+            "Good organization",
+            "Poor organization",
+            "Poor writing quality",
+            "Excellent writing quality",
+            "Excellent organization",
+            "Poor presentation"
+        ]
+    },
+    "Contribution": {
+        "description": "Evaluates the significance, novelty, and potential impact of the paper's ideas or results on the community.",
+        "values": [
+            "Groundbreaking",
+            "Incremental",
+            "Significant",
+            "Novel",
+            "Limited",
+            "Original",
+            "Minor",
+            "Substantial",
+            "Marginal",
+            "Innovative"
+        ]
+    }
+}

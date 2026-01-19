@@ -1,0 +1,26 @@
+{
+    "Story Quality": {
+        "description": "how the reviewer describes the plot, pacing, coherence, and originality.",
+        "values": []
+    },
+    "Cinematic Quality": {
+        "description": "how the review discusses visuals: cinematography, imagery, production design.",
+        "values": []
+    },
+    "Acting": {
+        "description": "how the reviewer evaluates the acting and character believability.",
+        "values": []
+    },
+    "Direction": {
+        "description": "how the reviewer describes the director's style, creativity, and execution of artistic intent.",
+        "values": []
+    },
+    "Soundtrack": {
+        "description": "how the reviewer discusses the music, score, and sound design.",
+        "values": []
+    },
+    "Pacing": {
+        "description": "How well the film's rhythm works (flow, momentum).",
+        "values": []
+    }
+}

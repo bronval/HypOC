@@ -1,0 +1,16 @@
+\begin{tabular}{ll|cccc|cc}
+& & \multicolumn{4}{c}{x = 15\%} & \\
+& & \textbf{Acc.} & \textbf{Prec.} & \textbf{Rec.} & \textbf{F1} & \textbf{Spearman} & \textbf{AUC} \\
+\hline
+\multirow{3}{*}{\rotatebox[origin=c]{90}{ICLR 2024}} & 2 Hyp. & \textbf{0.74} {\tiny $\pm$ {0.02} } & \textbf{0.61} {\tiny $\pm$ {0.06} } & \textbf{0.81} {\tiny $\pm$ {0.01} } & \textbf{0.70} {\tiny $\pm$ {0.04} } & \textbf{0.37} {\tiny $\pm$ {0.04} } & \textbf{0.69} {\tiny $\pm$ {0.01} }\\
+ & Judge & 0.56 {\tiny $\pm$ {0.08} } & 0.35 {\tiny $\pm$ {0.10} } & 0.60 {\tiny $\pm$ {0.13} } & 0.44 {\tiny $\pm$ {0.12} } & 0.15 {\tiny $\pm$ {0.01} } & 0.57 {\tiny $\pm$ {0.03} }\\
+ & Direct & 0.62 {\tiny $\pm$ {0.01} } & 0.50 {\tiny $\pm$ {0.01} } & 0.65 {\tiny $\pm$ {0.02} } & 0.57 {\tiny $\pm$ {0.01} } & 0.19 {\tiny $\pm$ {0.02} } & 0.59 {\tiny $\pm$ {0.02} }\\
+\hline
+\multirow{3}{*}{\rotatebox[origin=c]{90}{ICLR 2025}} & 2 Hyp. & \textbf{0.71} {\tiny $\pm$ {0.02} } & \textbf{0.58} {\tiny $\pm$ {0.04} } & \textbf{0.79} {\tiny $\pm$ {0.02} } & \textbf{0.67} {\tiny $\pm$ {0.03} } & \textbf{0.23} {\tiny $\pm$ {0.00} } & \textbf{0.64} {\tiny $\pm$ {0.02} }\\
+ & Judge & 0.53 {\tiny $\pm$ {0.04} } & 0.36 {\tiny $\pm$ {0.06} } & 0.54 {\tiny $\pm$ {0.06} } & 0.43 {\tiny $\pm$ {0.06} } & 0.10 {\tiny $\pm$ {0.07} } & 0.54 {\tiny $\pm$ {0.04} }\\
+ & Direct & 0.60 {\tiny $\pm$ {0.02} } & 0.44 {\tiny $\pm$ {0.09} } & 0.68 {\tiny $\pm$ {0.07} } & 0.52 {\tiny $\pm$ {0.04} } & 0.14 {\tiny $\pm$ {0.01} } & 0.59 {\tiny $\pm$ {0.02} }\\
+\hline
+\multirow{3}{*}{\rotatebox[origin=c]{90}{NeurIPS 2025}} & 2 Hyp. & \textbf{0.65} {\tiny $\pm$ {0.02} } & 0.84 {\tiny $\pm$ {0.05} } & \textbf{0.61} {\tiny $\pm$ {0.01} } & \textbf{0.71} {\tiny $\pm$ {0.02} } & 0.17 {\tiny $\pm$ {0.05} } & \textbf{0.66} {\tiny $\pm$ {0.01} }\\
+ & Judge & 0.60 {\tiny $\pm$ {0.02} } & \textbf{0.87} {\tiny $\pm$ {0.02} } & 0.57 {\tiny $\pm$ {0.01} } & 0.69 {\tiny $\pm$ {0.02} } & 0.18 {\tiny $\pm$ {0.05} } & 0.62 {\tiny $\pm$ {0.01} }\\
+ & Direct & 0.61 {\tiny $\pm$ {0.05} } & 0.82 {\tiny $\pm$ {0.04} } & 0.58 {\tiny $\pm$ {0.04} } & 0.68 {\tiny $\pm$ {0.04} } & \textbf{0.19} {\tiny $\pm$ {0.06} } & 0.61 {\tiny $\pm$ {0.04} }\\
+\end{tabular}

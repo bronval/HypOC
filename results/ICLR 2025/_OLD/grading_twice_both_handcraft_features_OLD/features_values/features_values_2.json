@@ -1,0 +1,197 @@
+{
+    "Novelty": {
+        "description": "evaluates how novel the paper's contribution is to the existing literature for the related domain",
+        "values": [
+            "Incremental",
+            "Groundbreaking",
+            "Novel",
+            "Original",
+            "Revolutionary",
+            "Significant",
+            "Innovative",
+            "Marginal",
+            "Pioneering",
+            "Minor"
+        ]
+    },
+    "Soundness": {
+        "description": "evaluates how sound the paper's contribution is according to the presented arguments and motivations",
+        "values": [
+            "Weak argument",
+            "Strong argument",
+            "Unconvincing",
+            "Unsound",
+            "Limited scope",
+            "Limited generalizability",
+            "Weak argumentation",
+            "Flawed reasoning",
+            "Inadequate analysis",
+            "Unsound assumptions"
+        ]
+    },
+    "Presentation": {
+        "description": "evaluates the writing quality of the paper, including the quality of the sentences, the quality of the language, and its readability",
+        "values": [
+            "Poor clarity",
+            "Excellent writing",
+            "Excellent clarity",
+            "Good clarity",
+            "Good writing",
+            "Poor writing",
+            "Unclear writing",
+            "Good organization",
+            "Good readability",
+            "Excellent readability"
+        ]
+    },
+    "Contribution": {
+        "description": "evaluates the overall quality of the contributions proposed by the papers",
+        "values": [
+            "Significant",
+            "Original",
+            "Innovative",
+            "Groundbreaking",
+            "Limited",
+            "Novel",
+            "Significant contribution",
+            "Incremental",
+            "Substantial",
+            "Minor"
+        ]
+    },
+    "Impact": {
+        "description": "evaluates the potential impact the paper may have for the related domain",
+        "values": [
+            "Moderate",
+            "Limited",
+            "Significant",
+            "Moderate Impact",
+            "High",
+            "Significant Impact",
+            "High Impact",
+            "Limited Impact",
+            "Low Impact",
+            "Low"
+        ]
+    },
+    "Introduction": {
+        "description": "evaluates the quality of the introduction section of the paper",
+        "values": [
+            "Weak introduction",
+            "Excellent introduction",
+            "Good introduction",
+            "Poor introduction",
+            "Strong introduction",
+            "Clear introduction",
+            "Inadequate introduction",
+            "Well-structured introduction",
+            "Poorly written",
+            "Informative introduction"
+        ]
+    },
+    "Related work": {
+        "description": "evaluates the quality of the related works or background section of the paper",
+        "values": [
+            "Relevant",
+            "Weak",
+            "Limited",
+            "Comprehensive",
+            "Inadequate",
+            "Strong",
+            "Incomplete",
+            "Good",
+            "Limited scope",
+            "Excellent"
+        ]
+    },
+    "Setup": {
+        "description": "evaluates the setup used to perform the experiments presented in the paper",
+        "values": [
+            "Complex setup",
+            "Robust setup",
+            "Standard setup",
+            "Efficient setup",
+            "Simple setup",
+            "Optimized setup",
+            "Flexible setup",
+            "Custom setup",
+            "Advanced setup",
+            "Basic setup"
+        ]
+    },
+    "Results": {
+        "description": "evaluates the results section of the paper, regarding the number of results, the quality of the results, and how good the results are compared to the literature",
+        "values": [
+            "Limited results",
+            "Limited",
+            "Excellent results",
+            "Poor results",
+            "Good results",
+            "Promising results",
+            "Poor",
+            "Inadequate",
+            "Unimpressive",
+            "Significant results"
+        ]
+    },
+    "Comparisons": {
+        "description": "evaluates the number of comparisons to methods from the literature and the quality of these comparisons",
+        "values": [
+            "Limited",
+            "Inadequate",
+            "Limited comparisons",
+            "Few comparisons",
+            "Moderate",
+            "Comprehensive",
+            "Extensive",
+            "No comparisons",
+            "Comprehensive comparisons",
+            "Limited comparison"
+        ]
+    },
+    "Limitations": {
+        "description": "evaluates the limitations of the proposed approach",
+        "values": [
+            "Limited scope",
+            "Partially mitigated limitations",
+            "Limited applicability",
+            "Limited scalability",
+            "Limited generalizability",
+            "Limited robustness",
+            "Narrow focus",
+            "Narrow applicability",
+            "Limited interpretability",
+            "Inadequate evaluation"
+        ]
+    },
+    "Reproducibility": {
+        "description": "evaluates to which extend the contribution and the results are reproducible",
+        "values": [
+            "High reproducibility",
+            "Low reproducibility",
+            "Moderate reproducibility",
+            "Poor reproducibility",
+            "Excellent reproducibility",
+            "High Reproducibility",
+            "Good reproducibility",
+            "Excellent Reproducibility",
+            "Limited reproducibility",
+            "Limited Reproducibility"
+        ]
+    },
+    "References": {
+        "description": "evaluates the number of cited papers and how relevant they are for this paper",
+        "values": [
+            "Relevant",
+            "Limited",
+            "Inadequate",
+            "Sufficient",
+            "Comprehensive",
+            "Insufficient",
+            "Irrelevant",
+            "Adequate",
+            "Poor citation",
+            "High relevance"
+        ]
+    }
+}

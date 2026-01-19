@@ -1,0 +1,30 @@
+{
+    "Staff Profesionalism": {
+        "description": "Rate the professionalism and courtesy of the staff during the visit.",
+        "value": []
+    },
+    "Value for Money": {
+        "description": "Evaluate whether the experience provided good value for the price paid.",
+        "value": []
+    },
+    "Ambiance": {
+        "description": "Assess the atmosphere and environment of the establishment.",
+        "value": []
+    },
+    "Efficiency of Service": {
+        "description": "Rate how quickly and efficiently the service was provided.",
+        "value": []
+    },
+    "Problem Handling": {
+        "description": "Evaluate how well any issues or problems were addressed by the staff.",
+        "value": []
+    },
+    "Communication": {
+        "description": "Assess how well the staff communicated with the customers.",
+        "value": []
+    },
+    "Cleanliness": {
+        "description": "Rate the cleanliness and hygiene of the establishment.",
+        "value": []
+    }
+}

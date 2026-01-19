@@ -1,0 +1,58 @@
+{
+    "decision_tree": {
+        "train_scores": {
+            "accuracy": 0.7162746530869789,
+            "precision": 0.6781239964210334,
+            "recall": 0.40201583561632537,
+            "f1_score": 0.49520672358221884
+        },
+        "test_scores": {
+            "accuracy": 0.678108875128999,
+            "precision": 0.567062173706692,
+            "recall": 0.34003508771929825,
+            "f1_score": 0.4232471577118976
+        }
+    },
+    "linear_regression": {
+        "train_scores": {
+            "accuracy": 0.647380596260577,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_score": 0.0
+        },
+        "test_scores": {
+            "accuracy": 0.6479779411764706,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_score": 0.0
+        }
+    },
+    "log_regression_threshold": {
+        "train_scores": {
+            "accuracy": 0.6841026152097208,
+            "precision": 0.5840146767288409,
+            "recall": 0.3464606808870675,
+            "f1_score": 0.4333707643538246
+        },
+        "test_scores": {
+            "accuracy": 0.6510642414860681,
+            "precision": 0.5060298753536995,
+            "recall": 0.5111812865497076,
+            "f1_score": 0.5059458944907861
+        }
+    },
+    "baseline_rejected": {
+        "train_scores": {
+            "accuracy": 0.647380596260577,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_score": 0.0
+        },
+        "test_scores": {
+            "accuracy": 0.6479779411764706,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_score": 0.0
+        }
+    }
+}

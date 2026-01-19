@@ -1,0 +1,22 @@
+{
+    "Novelty": "This feature measures the extent to which a paper introduces new concepts or ideas to the scientific field",
+    "Originality": "This feature measures the novelty of the research presented in the paper",
+    "Methodology": "This feature represents the research methods and techniques used in the paper to support its claims and conclusions",
+    "Impact": "The feature represents the overall significance of the paper's findings and potential influence on the scientific community",
+    "Relevance": "This feature measures the extent to which the paper's content aligns with the conference's topic",
+    "Clarity": "This feature measures the readability and coherence of the paper's content",
+    "Evaluation": "This feature represents the reviewer's assessment of the paper's technical merit",
+    "Results": "The feature represents the conclusions or outcomes reported in the paper",
+    "Conclusion": "This feature represents the clarity and concision of the paper's conclusion in relation to its main findings",
+    "Limitations": "This feature captures the acknowledged constraints or shortcomings of the research presented in the paper",
+    "Contribution": "This feature measures the novelty and significance of the paper's main contributions to the scientific field",
+    "Comparison": "This feature represents the similarity between the paper's content and the conference's focus areas",
+    "Related Work": "This feature measures the relevance and thoroughness of the paper's discussion of existing research in the field",
+    "Future Work": "Description of the feature name \"Future Work\": The section describing potential directions for future research related to the paper's topic",
+    "Conclusion_Clarity": "This feature measures the clarity of the conclusion section in the paper",
+    "Significance": "The significance of the paper's contribution to the field of study",
+    "References": "The number of references cited in the paper",
+    "Organization": "This feature measures the complexity and structure of the paper's organization",
+    "Experiment_Design": "This feature describes the overall design and methodology of the experiments conducted in the paper",
+    "Completeness": "This feature measures the thoroughness of the paper's content, including all necessary information and details"
+}

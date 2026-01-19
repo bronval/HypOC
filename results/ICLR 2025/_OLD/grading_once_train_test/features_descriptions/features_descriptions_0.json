@@ -1,0 +1,22 @@
+{
+    "Novelty": "This feature measures the extent to which a paper introduces new concepts or ideas in its field",
+    "Originality": "This feature measures the uniqueness and novelty of the paper's ideas and concepts",
+    "Methodology": "This feature measures the scientific approach or methods used in the paper to support its claims",
+    "Impact": "This feature measures the estimated influence or significance of the paper within its research field",
+    "Relevance": "The degree to which the paper's content aligns with the conference's topic",
+    "Clarity": "This feature measures the ease with which the paper's main ideas and arguments can be understood",
+    "Conclusion": "The conclusion section provides a summary of the paper's main findings and contributions",
+    "Results": "The description of the feature name \"Results\" is: This feature refers to the conclusion or outcome of the scientific study presented in the paper",
+    "Evaluation": "This feature measures the overall assessment of a paper's technical quality, relevance, and impact",
+    "Contribution": "This feature measures the extent to which the paper addresses the conference's research goals and objectives",
+    "Conclusion_Clarity": "The clarity of the paper's conclusion",
+    "Limitations": "This feature represents the explicit limitations of the research methodology or scope mentioned in the paper",
+    "Comparison": "This feature measures the number of direct comparisons made between the paper's content and existing research in the field",
+    "Related Work": "This feature measures the relevance and quality of the related work section in the paper",
+    "Future Work": "This feature measures the presence and clarity of plans for future research or studies mentioned in the paper",
+    "References": "The number of references cited in the paper",
+    "Related_Work": "This feature represents the number of papers cited in the submitted paper that have also been submitted to or published by the same conference",
+    "Paper Length": "The total number of pages in the submitted scientific paper",
+    "Experiment_Design": "This feature describes the overall approach and methodology used in the paper's experiments",
+    "Organization": "This feature measures the overall structure and clarity of the paper's organization"
+}

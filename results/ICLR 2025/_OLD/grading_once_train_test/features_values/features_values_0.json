@@ -1,0 +1,302 @@
+{
+    "Novelty": {
+        "description": "This feature measures the extent to which a paper introduces new concepts or ideas in its field",
+        "values": [
+            "Original",
+            "Incremental",
+            "Groundbreaking",
+            "Novel",
+            "Innovative",
+            "Revolutionary",
+            "Introduces new concepts",
+            "High novelty",
+            "Minor",
+            "Pioneering"
+        ]
+    },
+    "Originality": {
+        "description": "This feature measures the uniqueness and novelty of the paper's ideas and concepts",
+        "values": [
+            "Groundbreaking",
+            "Unconventional",
+            "Innovative",
+            "Novel",
+            "Original",
+            "Revolutionary",
+            "Unique",
+            "Pioneering",
+            "Unoriginal",
+            "Uninspired"
+        ]
+    },
+    "Methodology": {
+        "description": "This feature measures the scientific approach or methods used in the paper to support its claims",
+        "values": [
+            "Theoretical",
+            "Experimental",
+            "Empirical",
+            "Robust",
+            "Systematic",
+            "Novel",
+            "Comprehensive",
+            "Efficient",
+            "Flexible",
+            "Traditional"
+        ]
+    },
+    "Impact": {
+        "description": "This feature measures the estimated influence or significance of the paper within its research field",
+        "values": [
+            "Moderate Impact",
+            "Moderate",
+            "High Impact",
+            "Low Impact",
+            "Significant Impact",
+            "Significant",
+            "Limited Impact",
+            "Limited",
+            "High",
+            "Low"
+        ]
+    },
+    "Relevance": {
+        "description": "The degree to which the paper's content aligns with the conference's topic",
+        "values": [
+            "Highly relevant",
+            "Somewhat relevant",
+            "Relevant",
+            "Irrelevant",
+            "Off-topic",
+            "Very relevant",
+            "Not relevant",
+            "Marginally relevant",
+            "Poor alignment",
+            "Partially relevant"
+        ]
+    },
+    "Clarity": {
+        "description": "This feature measures the ease with which the paper's main ideas and arguments can be understood",
+        "values": [
+            "Poor clarity",
+            "Unclear",
+            "Excellent clarity",
+            "Difficult to understand",
+            "Confusing",
+            "Clear",
+            "Easy to understand",
+            "Good clarity",
+            "Hard to follow",
+            "Ambiguous"
+        ]
+    },
+    "Conclusion": {
+        "description": "The conclusion section provides a summary of the paper's main findings and contributions",
+        "values": [
+            "Weak conclusion",
+            "Clear summary",
+            "Strong conclusion",
+            "Relevant",
+            "Clear",
+            "Informative",
+            "Well-supported conclusion",
+            "Clear conclusion",
+            "Inadequate",
+            "Comprehensive"
+        ]
+    },
+    "Results": {
+        "description": "The description of the feature name \"Results\" is: This feature refers to the conclusion or outcome of the scientific study presented in the paper",
+        "values": [
+            "Poor results",
+            "Excellent results",
+            "Good results",
+            "Promising results",
+            "Poor",
+            "Limited results",
+            "Inconclusive",
+            "Good",
+            "Limited",
+            "Positive results"
+        ]
+    },
+    "Evaluation": {
+        "description": "This feature measures the overall assessment of a paper's technical quality, relevance, and impact",
+        "values": [
+            "Poor evaluation",
+            "Good evaluation",
+            "Excellent evaluation",
+            "High relevance",
+            "High impact",
+            "Excellent quality",
+            "Fair evaluation",
+            "Limited applicability",
+            "Moderate impact",
+            "Limited evaluation"
+        ]
+    },
+    "Contribution": {
+        "description": "This feature measures the extent to which the paper addresses the conference's research goals and objectives",
+        "values": [
+            "Significant",
+            "Significant contribution",
+            "Incremental",
+            "Limited",
+            "Original",
+            "Relevant",
+            "Aligns with the conference's objectives",
+            "Moderate",
+            "Substantial",
+            "Marginal"
+        ]
+    },
+    "Conclusion_Clarity": {
+        "description": "The clarity of the paper's conclusion",
+        "values": [
+            "Unclear",
+            "Clear",
+            "Vague",
+            "Ambiguous",
+            "Concise",
+            "Confusing",
+            "Unclear Conclusion",
+            "Vague Conclusion",
+            "Clear Conclusion",
+            "Confused"
+        ]
+    },
+    "Limitations": {
+        "description": "This feature represents the explicit limitations of the research methodology or scope mentioned in the paper",
+        "values": [
+            "Limited scope",
+            "Limited applicability",
+            "Narrow focus",
+            "Limited generalizability",
+            "Methodological limitations",
+            "Lack of generalizability",
+            "Limited scalability",
+            "Insufficient data",
+            "Inadequate evaluation",
+            "Theoretical limitations"
+        ]
+    },
+    "Comparison": {
+        "description": "This feature measures the number of direct comparisons made between the paper's content and existing research in the field",
+        "values": [
+            "Limited comparison",
+            "Limited",
+            "Moderate",
+            "Moderate comparison",
+            "Extensive comparison",
+            "Few comparisons",
+            "Extensive",
+            "No comparison",
+            "Limited comparisons",
+            "Comprehensive comparison"
+        ]
+    },
+    "Related Work": {
+        "description": "This feature measures the relevance and quality of the related work section in the paper",
+        "values": [
+            "Relevant",
+            "Limited",
+            "Comprehensive",
+            "Inadequate",
+            "Weak",
+            "Strong",
+            "Good",
+            "Excellent",
+            "Incomplete",
+            "Poor"
+        ]
+    },
+    "Future Work": {
+        "description": "This feature measures the presence and clarity of plans for future research or studies mentioned in the paper",
+        "values": [
+            "Investigate",
+            "Limited scope",
+            "Propose",
+            "Develop",
+            "Specify Future Work",
+            "Identify future research directions",
+            "Analyze",
+            "Explore",
+            "Evaluate",
+            "Lack of clear future work"
+        ]
+    },
+    "References": {
+        "description": "The number of references cited in the paper",
+        "values": [
+            "Few",
+            "Many",
+            "Few references",
+            "Limited",
+            "Many references",
+            "No references",
+            "Moderate",
+            "Several",
+            "High",
+            "Limited references"
+        ]
+    },
+    "Related_Work": {
+        "description": "This feature represents the number of papers cited in the submitted paper that have also been submitted to or published by the same conference",
+        "values": [
+            "Moderate",
+            "Limited",
+            "High",
+            "None",
+            "Low",
+            "Extensive",
+            "Few",
+            "Significant",
+            "Many",
+            "Good"
+        ]
+    },
+    "Paper Length": {
+        "description": "The total number of pages in the submitted scientific paper",
+        "values": [
+            "Brief",
+            "Short",
+            "Long",
+            "Concise",
+            "General",
+            "Relevant",
+            "Simple",
+            "Detailed",
+            "Medium",
+            "Too short"
+        ]
+    },
+    "Experiment_Design": {
+        "description": "This feature describes the overall approach and methodology used in the paper's experiments",
+        "values": [
+            "Comprehensive",
+            "Robust",
+            "Systematic",
+            "Structured",
+            "Flexible",
+            "Unstructured",
+            "Ad-hoc",
+            "Efficient",
+            "Scalable",
+            "Effective"
+        ]
+    },
+    "Organization": {
+        "description": "This feature measures the overall structure and clarity of the paper's organization",
+        "values": [
+            "Disorganized",
+            "Well-organized",
+            "Clear structure",
+            "Well-structured",
+            "Good organization",
+            "Excellent organization",
+            "Poorly structured",
+            "Poor organization",
+            "Clear",
+            "Good structure"
+        ]
+    }
+}

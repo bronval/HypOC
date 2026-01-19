@@ -1,0 +1,302 @@
+{
+    "Originality": {
+        "description": "This feature measures the novelty and uniqueness of the paper's ideas and contributions",
+        "values": [
+            "Groundbreaking",
+            "Original",
+            "Innovative",
+            "Unoriginal",
+            "Novel",
+            "Unconventional",
+            "Revolutionary",
+            "Unique",
+            "Pioneering",
+            "Uninspired"
+        ]
+    },
+    "Novelty": {
+        "description": "Measure of how novel and groundbreaking the paper's ideas and findings are",
+        "values": [
+            "Incremental",
+            "Groundbreaking",
+            "Revolutionary",
+            "Pioneering",
+            "Innovative",
+            "Novel",
+            "Original",
+            "Unoriginal",
+            "Unconventional",
+            "Significant"
+        ]
+    },
+    "Impact": {
+        "description": "The impact of the paper on the existing body of knowledge in its field",
+        "values": [
+            "Moderate",
+            "Significant",
+            "Limited",
+            "Moderate Impact",
+            "Significant Impact",
+            "Limited Impact",
+            "Major Impact",
+            "Significant impact",
+            "Substantial",
+            "Negative Impact"
+        ]
+    },
+    "Methodology": {
+        "description": "This feature represents the research approach or methods used in the scientific paper",
+        "values": [
+            "Theoretical",
+            "Experimental",
+            "Robust",
+            "Empirical",
+            "Novel",
+            "Comprehensive",
+            "Efficient",
+            "Effective",
+            "Flexible",
+            "Traditional"
+        ]
+    },
+    "Clarity": {
+        "description": "This feature measures the paper's writing clarity and coherence",
+        "values": [
+            "Poor clarity",
+            "Excellent clarity",
+            "Good clarity",
+            "Unclear writing",
+            "Unclear",
+            "Somewhat unclear",
+            "Vague",
+            "Clear writing",
+            "Difficult to understand",
+            "Poor Clarity"
+        ]
+    },
+    "Relevance": {
+        "description": "This feature measures the relevance of the scientific paper to the conference's topic and scope",
+        "values": [
+            "Highly relevant",
+            "Somewhat relevant",
+            "Relevant",
+            "Irrelevant",
+            "Not relevant",
+            "Highly Relevant",
+            "Somewhat Relevant",
+            "Very relevant",
+            "Marginally relevant",
+            "Not Relevant"
+        ]
+    },
+    "Results": {
+        "description": "Indicates the final outcome of the paper submission, either accepted or rejected",
+        "values": [
+            "Not applicable",
+            "Not Applicable",
+            "Rejected",
+            "Accepted",
+            "Unsuccessful",
+            "Negative outcome",
+            "Successful",
+            "Published",
+            "Not Published",
+            "Not accepted"
+        ]
+    },
+    "Evaluation": {
+        "description": "This feature represents the overall evaluation score assigned to a scientific paper",
+        "values": [
+            "Poor evaluation",
+            "Good evaluation",
+            "Excellent evaluation",
+            "Fair evaluation",
+            "Poor",
+            "Good",
+            "Fair",
+            "Excellent",
+            "Average",
+            "Weak"
+        ]
+    },
+    "Conclusion": {
+        "description": "This feature measures the clarity and concision of the paper's conclusion",
+        "values": [
+            "Clear",
+            "Concise",
+            "Ambiguous",
+            "Vague",
+            "Confusing",
+            "Unclear",
+            "Well-structured",
+            "Informative",
+            "Relevant",
+            "Incoherent"
+        ]
+    },
+    "Contribution": {
+        "description": "This feature measures the overall significance and impact of the research contribution in the paper",
+        "values": [
+            "Significant",
+            "Limited",
+            "Incremental",
+            "Groundbreaking",
+            "Substantial",
+            "Marginal",
+            "Original",
+            "Minor",
+            "Moderate",
+            "Novel"
+        ]
+    },
+    "Comparison": {
+        "description": "This feature represents the similarity between the paper's content and the conference's accepted papers",
+        "values": [
+            "Comparable",
+            "Similar",
+            "Different",
+            "Relevant",
+            "Irrelevant",
+            "Unrelated",
+            "Similarity",
+            "Dissimilar",
+            "Poor similarity",
+            "Good comparison"
+        ]
+    },
+    "Limitations": {
+        "description": "Description of the limitations in the paper that may impact its validity or applicability",
+        "values": [
+            "Limited applicability",
+            "Limited scope",
+            "Limited scalability",
+            "Limited generalizability",
+            "Limited robustness",
+            "Inadequate evaluation",
+            "High computational cost",
+            "Methodological flaws",
+            "Insufficient data",
+            "Limited interpretability"
+        ]
+    },
+    "Related Work": {
+        "description": "This feature measures the relevance of cited papers to the submitted paper's research topic and contribution",
+        "values": [
+            "Somewhat",
+            "Relevant",
+            "Highly relevant",
+            "Somewhat relevant",
+            "Limited",
+            "Comprehensive",
+            "Inadequate",
+            "Irrelevant",
+            "Highly applicable",
+            "Partially relevant"
+        ]
+    },
+    "Scalability": {
+        "description": "The number of authors and institutions involved in the paper's research collaboration",
+        "values": [
+            "Limited collaboration",
+            "Small collaboration",
+            "Moderate collaboration",
+            "Large collaboration",
+            "Single institution",
+            "Single author",
+            "High collaboration",
+            "Low collaboration",
+            "Multiple institutions",
+            "Poor collaboration"
+        ]
+    },
+    "Future Work": {
+        "description": "This feature tracks the author's discussion of potential future research directions or studies they plan to conduct",
+        "values": [
+            "Investigate potential future research directions.",
+            "Explore",
+            "Investigate",
+            "Suggest potential future studies",
+            "Investigate further",
+            "Investigate potential future research directions",
+            "Develop",
+            "Develop a more robust version of our framework",
+            "Propose",
+            "Explore new applications and extensions"
+        ]
+    },
+    "Robustness": {
+        "description": "This feature measures the paper's ability to withstand criticisms and revisions during the review process",
+        "values": [
+            "Robust",
+            "Fragile",
+            "Resilient",
+            "Unstable",
+            "Vulnerable to criticism",
+            "Vulnerable",
+            "Sensitive to feedback",
+            "Unreliable",
+            "Weak",
+            "Stable"
+        ]
+    },
+    "Efficiency": {
+        "description": "The ratio of paper quality to the amount of effort required for review",
+        "values": [
+            "High Efficiency",
+            "Low Efficiency",
+            "High efficiency",
+            "Moderate Efficiency",
+            "Efficient",
+            "Poor Efficiency",
+            "Excellent Efficiency",
+            "Inefficient",
+            "Low efficiency",
+            "Poor efficiency"
+        ]
+    },
+    "Significance": {
+        "description": "The significance feature measures the overall importance and impact of a scientific paper's contribution to its field",
+        "values": [
+            "Significant",
+            "Groundbreaking",
+            "Limited",
+            "Moderate",
+            "High Impact",
+            "Minor",
+            "Substantial",
+            "Pioneering",
+            "Marginal",
+            "Moderate Impact"
+        ]
+    },
+    "Generalizability": {
+        "description": "This feature measures the extent to which the research findings can be applied to a broader range of situations",
+        "values": [
+            "Poor generalizability",
+            "Limited generalizability",
+            "Limited applicability",
+            "Excellent generalizability",
+            "Good generalizability",
+            "Moderate generalizability",
+            "Limited",
+            "High generalizability",
+            "Low generalizability",
+            "Poor adaptability"
+        ]
+    },
+    "Reproducibility": {
+        "description": "This feature measures the clarity and detail of a paper's experimental methods to ensure reproducibility",
+        "values": [
+            "Poor reproducibility",
+            "Good reproducibility",
+            "Excellent reproducibility",
+            "High reproducibility",
+            "Limited generalizability",
+            "Good clarity",
+            "Limited reproducibility",
+            "Unclear methods",
+            "Poor experimental design",
+            "Low reproducibility"
+        ]
+    }
+}

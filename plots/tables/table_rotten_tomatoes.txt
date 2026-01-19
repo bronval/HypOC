@@ -1,0 +1,8 @@
+\begin{tabular}{ll|cccc|cccc}
+& & \multicolumn{4}{c}{All} & \multicolumn{4}{c}{n = 1000} & \\
+& & \textbf{Acc.} & \textbf{Prec.} & \textbf{Rec.} & \textbf{F1} & \textbf{Acc.} & \textbf{Prec.} & \textbf{Rec.} & \textbf{F1} & \\
+\hline
+\multirow{3}{*}{\rotatebox[origin=c]{90}{rotten_tomatoes}} & 2 Hyp. & \textbf{0.89} {\tiny $\pm$ {0.00} } & \textbf{0.89} {\tiny $\pm$ {0.00} } & \textbf{0.89} {\tiny $\pm$ {0.01} } & \textbf{0.89} {\tiny $\pm$ {0.00} } & \textbf{0.99} {\tiny $\pm$ {0.00} } & \textbf{1.00} {\tiny $\pm$ {0.00} } & 0.99 {\tiny $\pm$ {0.01} } & \textbf{0.99} {\tiny $\pm$ {0.00} } \\
+ & 2 Hyp. (A.) & 0.87 {\tiny $\pm$ {0.01} } & 0.87 {\tiny $\pm$ {0.00} } & 0.87 {\tiny $\pm$ {0.01} } & 0.87 {\tiny $\pm$ {0.01} } & 0.95 {\tiny $\pm$ {0.01} } & 0.92 {\tiny $\pm$ {0.01} } & \textbf{0.99} {\tiny $\pm$ {0.01} } & 0.95 {\tiny $\pm$ {0.01} } \\
+ & 2 Hyp. (R.) & 0.80 {\tiny $\pm$ {0.00} } & 0.79 {\tiny $\pm$ {0.00} } & 0.79 {\tiny $\pm$ {0.00} } & 0.79 {\tiny $\pm$ {0.00} } & 0.93 {\tiny $\pm$ {0.01} } & 0.98 {\tiny $\pm$ {0.01} } & 0.90 {\tiny $\pm$ {0.01} } & 0.94 {\tiny $\pm$ {0.01} } \\
+\end{tabular}

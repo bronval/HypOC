@@ -1,0 +1,92 @@
+{
+    "decision_tree": {
+        "train_scores": {
+            "accuracy": 0.9321266968325792,
+            "precision": 0.8653846153846154,
+            "recall": 0.9574468085106383,
+            "f1_score": 0.9090909090909091,
+            "distribution_truth": {
+                "accepted": 0.35444947209653094,
+                "rejected": 0.6455505279034691
+            },
+            "distribution_pred": {
+                "accepted": 0.39215686274509803,
+                "rejected": 0.6078431372549019
+            }
+        },
+        "test_scores": {
+            "accuracy": 0.4268292682926829,
+            "precision": 0.3486590038314176,
+            "recall": 0.8348623853211009,
+            "f1_score": 0.4918918918918919,
+            "distribution_truth": {
+                "accepted": 0.3323170731707317,
+                "rejected": 0.6676829268292683
+            },
+            "distribution_pred": {
+                "accepted": 0.7957317073170732,
+                "rejected": 0.20426829268292682
+            }
+        }
+    },
+    "linear_regression": {
+        "train_scores": {
+            "accuracy": 0.6455505279034691,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_score": 0.0,
+            "distribution_truth": {
+                "accepted": 0.35444947209653094,
+                "rejected": 0.6455505279034691
+            },
+            "distribution_pred": {
+                "accepted": 0.0,
+                "rejected": 1.0
+            }
+        },
+        "test_scores": {
+            "accuracy": 0.6676829268292683,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_score": 0.0,
+            "distribution_truth": {
+                "accepted": 0.3323170731707317,
+                "rejected": 0.6676829268292683
+            },
+            "distribution_pred": {
+                "accepted": 0.0,
+                "rejected": 1.0
+            }
+        }
+    },
+    "baseline_rejected": {
+        "train_scores": {
+            "accuracy": 0.6455505279034691,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_score": 0.0,
+            "distribution_truth": {
+                "accepted": 0.35444947209653094,
+                "rejected": 0.6455505279034691
+            },
+            "distribution_pred": {
+                "accepted": 0.0,
+                "rejected": 1.0
+            }
+        },
+        "test_scores": {
+            "accuracy": 0.6676829268292683,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_score": 0.0,
+            "distribution_truth": {
+                "accepted": 0.3323170731707317,
+                "rejected": 0.6676829268292683
+            },
+            "distribution_pred": {
+                "accepted": 0.0,
+                "rejected": 1.0
+            }
+        }
+    }
+}

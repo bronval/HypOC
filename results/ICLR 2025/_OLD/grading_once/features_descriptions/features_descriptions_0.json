@@ -1,0 +1,22 @@
+{
+    "Originality": "This feature measures how unique and novel the paper's contribution is to the existing body of research",
+    "Novelty": "Indicates how unique and innovative the paper's concepts are compared to existing research",
+    "Impact": "Measures the overall significance and influence of the paper's findings",
+    "Clarity": "This feature measures the overall clarity and coherence of the scientific paper's writing",
+    "Methodology": "Description of the methodology used in the scientific paper",
+    "Relevance": "This feature measures the degree to which the paper's content aligns with the conference's theme and topics",
+    "Evaluation": "This feature represents the overall evaluation score given by the reviewers",
+    "Results": "The final outcome of the peer review process, either accepted or rejected",
+    "Conclusion": "This feature measures the clarity and conciseness of the paper's conclusion section",
+    "Contribution": "Measure of the paper's originality and significance to the field",
+    "Comparison": "This feature measures the similarity between the paper's content and the conference's past accepted papers",
+    "Limitations": "The author mentions the limitations of their research or study",
+    "Future Work": "Description of the feature name \"Future Work\": This feature captures the author's proposed research directions for future investigation",
+    "Related Work": "This feature measures the relevance and thoroughness of the paper's discussion of existing research in the field",
+    "Significance": "Indicates the paper's importance and contribution to the field",
+    "Scalability": "This feature measures the paper's ability to be applied to large and complex systems",
+    "Robustness": "This feature measures the ability of the paper to withstand criticism and revisions during the review process",
+    "References": "The number of references cited in the paper, indicating the scope of research",
+    "Generalizability": "This feature measures how well the paper's findings can be applied to different contexts and populations",
+    "Completeness": "Indicates the paper's coverage of the research topic"
+}

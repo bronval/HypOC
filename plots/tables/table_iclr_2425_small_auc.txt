@@ -1,0 +1,8 @@
+\begin{tabular}{ll|cccc|cc}
+& & \multicolumn{4}{c}{x = 15\%} & \\
+& & \textbf{Acc.} & \textbf{Prec.} & \textbf{Rec.} & \textbf{F1} & \textbf{Spearman} & \textbf{AUC} \\
+\hline
+\multirow{3}{*}{\rotatebox[origin=c]{90}{ICLR 24-25}} & 2 Hyp. & \textbf{0.80} {\tiny $\pm$ {0.04} } & \textbf{0.70} {\tiny $\pm$ {0.08} } & \textbf{0.88} {\tiny $\pm$ {0.02} } & \textbf{0.78} {\tiny $\pm$ {0.06} } & \textbf{0.45} {\tiny $\pm$ {0.01} } & \textbf{0.76} {\tiny $\pm$ {0.00} }\\
+ & Judge & 0.70 {\tiny $\pm$ {0.02} } & 0.57 {\tiny $\pm$ {0.01} } & 0.77 {\tiny $\pm$ {0.04} } & 0.66 {\tiny $\pm$ {0.01} } & 0.26 {\tiny $\pm$ {0.04} } & 0.68 {\tiny $\pm$ {0.03} }\\
+ & Direct & 0.74 {\tiny $\pm$ {0.01} } & 0.57 {\tiny $\pm$ {0.01} } & 0.88 {\tiny $\pm$ {0.03} } & 0.69 {\tiny $\pm$ {0.01} } & 0.33 {\tiny $\pm$ {0.07} } & 0.70 {\tiny $\pm$ {0.02} }\\
+\end{tabular}
