@@ -62,7 +62,7 @@ class ORCrawler:
         return None
         
 
-    def is_strong_decision(self, review_scores, threshold_reject: float = 4.0, threshold_accept: float = 7.0, rating_column: str = "rating"):
+    def __is_strong_decision(self, review_scores, threshold_reject: float = 4.0, threshold_accept: float = 7.0, rating_column: str = "rating"):
         mean_rating = sum(review_scores[rating_column]) / len(review_scores[rating_column])
         if mean_rating < threshold_reject or mean_rating > threshold_accept:
             return True
@@ -75,7 +75,8 @@ class ORCrawler:
                         threshold_accept: float = 7.0,
                         review_categories: list = ["soundness", "presentation", "contribution", "rating"],
                         rating_column: str = "rating",
-                        limit_accept: int = None) -> pd.DataFrame:
+                        limit_accept: int = None,
+                        limit_reject: int = None) -> pd.DataFrame:
         """
         Downlads the papers from OpenReview along with their metadata (id, decision, title).
         Saves the papers in the specified directory.
@@ -98,6 +99,8 @@ class ORCrawler:
                     The column name for the rating in the review_categories list. Default is "rating".
         limit_accept : int
                     The maximum number of accepted papers to download. If None, all accepted papers are downloaded.
+        limit_reject : int
+                    The maximum number of rejected papers to download. If None, all rejected papers are downloaded.
 
         Returns
         -------
@@ -137,7 +140,12 @@ class ORCrawler:
                     if decision == "accepted" and counter["accepted"] >= limit_accept:
                         counter["ignored"] += 1
                         continue
-                
+                if limit_reject is not None:
+                    if decision == "rejected" and counter["rejected"] >= limit_reject:
+                        counter["ignored"] += 1
+                        continue
+
+
                 # get the review scores for the paper
                 review_scores = self.__get_review_scores(note, categories=review_categories)
 
@@ -197,19 +205,20 @@ class ORCrawler:
 
 if __name__ == "__main__":
 
-    # crawler = ORCrawler(conference_id='ICLR.cc/2024/Conference', save_dir='iclr24_papers')      # ICLR
+    crawler = ORCrawler(conference_id='ICLR.cc/2026/Conference', save_dir='iclr26_papers')      # ICLR
     # crawler = ORCrawler(conference_id='ICML.cc/2025/Conference', save_dir='icml25_papers')      # ICML
-    crawler = ORCrawler(conference_id='NeurIPS.cc/2025/Conference', save_dir='neurips25_papers')# NeurIPS
+    # crawler = ORCrawler(conference_id='NeurIPS.cc/2025/Conference', save_dir='neurips25_papers')# NeurIPS
 
-    # review_categories = ["soundness", "presentation", "contribution", "rating"]                 # ICLR
+    review_categories = ["soundness", "presentation", "contribution", "rating"]                 # ICLR
     # review_categories = ["overall_recommendation"]                                              # ICML
-    review_categories = ["quality", "clarity", "significance", "originality", "rating"]         # NeurIPS
+    # review_categories = ["quality", "clarity", "significance", "originality", "rating"]         # NeurIPS
 
 
-    df = crawler.download_papers(n_papers=1000, only_strong_decisions=True,
-                                 threshold_reject=2.3, threshold_accept=3.7,  # ICLR: 4, 7; ICML: 3.0, 4.0; NeurIPS: 2.3, 3.7
+    df = crawler.download_papers(n_papers=1000, only_strong_decisions=False,
+                                 threshold_reject=4, threshold_accept=6.5,  # ICLR: 4, 7; ICML: 3.0, 4.0; NeurIPS: 2.3, 3.7; ICLR26: 4.0, 6.5
                                  review_categories=review_categories,
                                  limit_accept=850,
+                                 limit_reject=750,
                                 #  rating_column="overall_recommendation",  # ICML
                                  rating_column="rating")
     
@@ -217,4 +226,4 @@ if __name__ == "__main__":
     #                              review_categories=review_categories,
     #                              limit_accept=850)
 
-    df.to_csv("neurips25_papers_strong.csv", index=False)
+    df.to_csv("iclr26_papers_soft.csv", index=False)

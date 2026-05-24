@@ -1,0 +1,11 @@
+\begin{tabular}{ll|cccc|cccc|c}
+& & \multicolumn{4}{c}{All} & \multicolumn{4}{c}{x = 15\%} & \\
+& & \textbf{Acc.} & \textbf{Prec.} & \textbf{Rec.} & \textbf{F1} & \textbf{Acc.} & \textbf{Prec.} & \textbf{Rec.} & \textbf{F1} & \textbf{Spearman}\\
+\hline
+\multirow{5}{*}{\rotatebox[origin=c]{90}{gpt5-mini/ICLR 2025}} & 2 Hyp. & 0.76 {\tiny $\pm$ {0.02} } & 0.66 {\tiny $\pm$ {0.04} } & 0.67 {\tiny $\pm$ {0.03} } & 0.66 {\tiny $\pm$ {0.03} } & 0.87 {\tiny $\pm$ {0.03} } & 0.76 {\tiny $\pm$ {0.07} } & 0.98 {\tiny $\pm$ {0.01} } & 0.86 {\tiny $\pm$ {0.04} } & 0.56 {\tiny $\pm$ {0.02} }\\
+ & Judge & 0.76 {\tiny $\pm$ {0.02} } & 0.65 {\tiny $\pm$ {0.01} } & 0.66 {\tiny $\pm$ {0.03} } & 0.66 {\tiny $\pm$ {0.02} } & 0.87 {\tiny $\pm$ {0.03} } & 0.79 {\tiny $\pm$ {0.05} } & 0.95 {\tiny $\pm$ {0.04} } & 0.86 {\tiny $\pm$ {0.04} } & 0.55 {\tiny $\pm$ {0.05} }\\
+ & Direct & \textbf{0.82} {\tiny $\pm$ {0.01} } & \textbf{0.73} {\tiny $\pm$ {0.03} } & 0.75 {\tiny $\pm$ {0.03} } & \textbf{0.74} {\tiny $\pm$ {0.02} } & \textbf{0.94} {\tiny $\pm$ {0.01} } & \textbf{0.88} {\tiny $\pm$ {0.02} } & \textbf{0.99} {\tiny $\pm$ {0.01} } & \textbf{0.93} {\tiny $\pm$ {0.01} } & \textbf{0.66} {\tiny $\pm$ {0.04} }\\
+\cdashline{2-11}
+ & B. All Reject & 0.65 {\tiny $\pm$ {0.02} } & 0.00 {\tiny $\pm$ {0.00} } & 0.00 {\tiny $\pm$ {0.00} } & 0.00 {\tiny $\pm$ {0.00} } & - & - & - & - & -\\
+ & B. LLM & 0.71 {\tiny $\pm$ {0.01} } & 0.55 {\tiny $\pm$ {0.02} } & \textbf{0.96} {\tiny $\pm$ {0.00} } & 0.70 {\tiny $\pm$ {0.01} } & - & - & - & - & -\\
+\end{tabular}

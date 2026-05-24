@@ -10,6 +10,7 @@ import json
 import pickle
 from torch.cuda import OutOfMemoryError
 from sklearn.metrics.pairwise import cosine_similarity
+import re
 
 
 class TableGenerator():
@@ -486,6 +487,59 @@ class TableGenerator():
         return self.features_values
 
 
+    def __extract_json_from_text(self, text: str) -> dict:
+        """Parse a potentially malformed JSON-like text into a Python dict.
+
+        Handles common issues such as:
+        - Leading/trailing whitespace
+        - Trailing commas before } or ]
+        - Python literals (True, False, None) instead of JSON ones
+        - Newlines inside string values (collapsed to a space)
+        - Single-quoted strings
+        """
+        text = text.strip()
+        text = text.strip("```json").strip()
+
+        # Try parsing as-is first
+        try:
+            return json.loads(text)
+        except json.JSONDecodeError:
+            pass
+
+        fixed = text
+
+        # 1. Replace Python booleans / None with JSON equivalents
+        fixed = re.sub(r'\bTrue\b', 'true', fixed)
+        fixed = re.sub(r'\bFalse\b', 'false', fixed)
+        fixed = re.sub(r'\bNone\b', 'null', fixed)
+
+        # 2. Remove trailing commas before closing } or ]
+        fixed = re.sub(r',\s*([}\]])', r'\1', fixed)
+
+        # 3. Collapse bare newlines inside string values so they don't break parsing.
+        #    Replace a newline that is NOT preceded by \ with a space.
+        fixed = re.sub(r'(?<!\\)\n', ' ', fixed)
+
+        # 4. Normalise single-quoted strings to double-quoted ones (simple cases).
+        #    Only convert when the quote is a key/value delimiter (preceded by
+        #    { , [ : or whitespace) to avoid touching apostrophes inside text.
+        fixed = re.sub(r"(?<=[{,\[:\s])'(.*?)'(?=[,}\]:\s])", r'"\1"', fixed)
+
+        try:
+            return json.loads(fixed)
+        except json.JSONDecodeError:
+            pass
+
+        # 5. Last resort: ast.literal_eval handles Python dict/list literals.
+        try:
+            import ast
+            result = ast.literal_eval(text)
+            if isinstance(result, dict):
+                return result
+        except (ValueError, SyntaxError):
+            raise json.JSONDecodeError("AST parsing failed", text, 0)
+
+
     def __parse_JSON_output(self, output: str, expected_keys: list[str] = ["review", "value"], verbose: int =0) -> dict | None:
         """
         Parses the output of the LLM to extract the JSON object with the expected keys.
@@ -505,8 +559,11 @@ class TableGenerator():
             The parsed JSON object, or None if the output is not valid JSON or does not contain the expected keys.
         """
         try:
-            output = output.strip()
-            json_output = json.loads(output)
+            json_output = self.__extract_json_from_text(output)
+            if type(json_output) is not dict:
+                if verbose > 0:
+                    print(f"JSON output is not a dict: {json_output}")
+                return None
             if not all(key in json_output for key in expected_keys):
                 if verbose > 0:
                     print(f"JSON output does not contain all expected keys: {expected_keys}")
@@ -2616,6 +2673,11 @@ class TableGenerator():
                         else:
                             paper_info[feat] = value
                     elif feat == "decision":
+                        if not type(value) is str:
+                            n_failures += 1
+                            if verbose > 1:
+                                print(f"[FAIL] Failed to extract value for feature {feat} for paper {id}. Value is not a string. Got answer: {value}")
+                            break
                         value = answer_json[feat].lower().strip()
                         if value not in ["accepted", "rejected", "accept", "reject"]:
                             print(f"[WARNING] decision for paper {id} is not valid: {value}. Set to 'rejected' by default.")
@@ -2824,6 +2886,11 @@ class TableGenerator():
                     else:
                         paper_info_reviewer[feat] = value
                 elif feat == "decision":
+                    if not type(value) is str:
+                        n_failures += 1
+                        if verbose > 1:
+                            print(f"[FAIL] Failed to extract value for feature {feat} for paper {id}. Value is not a string. Got answer: {value}")
+                        break
                     value = answer_json_reviewer[feat].lower().strip()
                     if value not in ["accepted", "rejected", "accept", "reject"]:
                         print(f"[WARNING] decision for paper {id} is not valid: {value}. Set to 'rejected' by default.")
@@ -2843,8 +2910,8 @@ class TableGenerator():
             
             result_table_reviewer.append(paper_info_reviewer)
 
-            if verbose > 1:
-                print(f"Paper {id} [{i}/{len(papers)}] - [REVIEWER] Got answer:\n{json.dumps(answer_json_reviewer, indent=4)}")
+            # if verbose > 1:
+            #     print(f"Paper {id} [{i}/{len(papers)}] - [REVIEWER] Got answer:\n{json.dumps(answer_json_reviewer, indent=4)}")
 
 
             # now do the critic part
@@ -2920,6 +2987,11 @@ class TableGenerator():
                     else:
                         paper_info_critic[feat] = value
                 elif feat == "decision":
+                    if not type(value) is str:
+                        n_failures += 1
+                        if verbose > 1:
+                            print(f"[FAIL] Failed to extract value for feature {feat} for paper {id}. Value is not a string. Got answer: {value}")
+                        break
                     value = answer_json_critic[feat].lower().strip()
                     if value not in ["accepted", "rejected", "accept", "reject"]:
                         print(f"[WARNING] decision for paper {id} is not valid: {value}. Set to 'rejected' by default.")
@@ -3132,6 +3204,11 @@ class TableGenerator():
                     else:
                         paper_info[feat] = value
                 elif feat == "decision":
+                    if not type(value) is str:
+                        n_failures += 1
+                        if verbose > 1:
+                            print(f"[FAIL] Failed to extract value for feature {feat} for paper {id}. Value is not a string. Got answer: {value}")
+                        break
                     value = answer_json[feat].lower().strip()
                     if value not in ["accepted", "rejected", "accept", "reject"]:
                         print(f"[WARNING] decision for paper {id} is not valid: {value}. Set to 'rejected' by default.")

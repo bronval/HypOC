@@ -31,11 +31,13 @@ def cm_to_inch(value_cm):
     return value_cm / 2.54
 
 
-def plot_pca_sycophancy(path_conf="results/ICLR 2025", strong=False, fold=0):
+def plot_pca_sycophancy(path_conf="results/ICLR 2025", strong=False, fold=0, llm_name=None):
     """
     Compare the results from direct evaluation approach and 2 hypotheses approach (either strong or all papers) 
     """
-    if strong:
+    if strong and "NeurIPS" in path_conf:
+        supp_path = "very_strong_"
+    elif strong:
         supp_path = "strong_"
     else:
         supp_path = ""
@@ -76,14 +78,21 @@ def plot_pca_sycophancy(path_conf="results/ICLR 2025", strong=False, fold=0):
 
     os.makedirs(f"plots/sycophancy/{conf_name}", exist_ok=True)
 
-    filename = f"plots/sycophancy/{conf_name}/pca_sycophancy_{supp_path}fold_{fold}"
+    if llm_name is None or llm_name == "llama3":
+        llm_name = ""
+    else:
+        llm_name = f"_{llm_name}"
+
+    filename = f"plots/sycophancy/{conf_name}/pca_sycophancy_{supp_path}fold_{fold}{llm_name}"
     plt.savefig(f"{filename}.pdf", bbox_inches='tight')
     plt.savefig(f"{filename}.png", bbox_inches='tight')
     print(f"saved plots to {filename}")
 
 
-def plot_distrib_sycophancy(path_conf="ICLR 2025", strong=False, fold=0):
-    if strong:
+def plot_distrib_sycophancy(path_conf="ICLR 2025", strong=False, fold=0, llm_name=None):
+    if strong and "NeurIPS" in path_conf:
+        supp_path = "very_strong_"
+    elif strong:
         supp_path = "strong_"
     else:
         supp_path = ""
@@ -120,9 +129,17 @@ def plot_distrib_sycophancy(path_conf="ICLR 2025", strong=False, fold=0):
     plt.ylabel("Mean", fontsize=11)
     plt.legend(fontsize=11, loc="lower center", bbox_to_anchor=(0.5, 1.02), ncol=3, frameon=False)
     plt.tight_layout()
-    plt.savefig(f"plots/sycophancy/{conf_name}/distrib_sycophancy_{supp_path}fold_{fold}.pdf", bbox_inches='tight')
-    plt.savefig(f"plots/sycophancy/{conf_name}/distrib_sycophancy_{supp_path}fold_{fold}.png", bbox_inches='tight')
-    print(f"saved at plots/sycophancy/{conf_name}/distrib_sycophancy_{supp_path}fold_{fold}")
+
+    if llm_name is None or llm_name == "llama3":
+        llm_name = ""
+    else:
+        llm_name = f"_{llm_name}"
+    
+    filename = f"plots/sycophancy/{conf_name}/distrib_sycophancy_{supp_path}fold_{fold}{llm_name}"
+
+    plt.savefig(f"{filename}.pdf", bbox_inches='tight')
+    plt.savefig(f"{filename}.png", bbox_inches='tight')
+    print(f"saved at {filename}")
 
 
 def plot_pca_labels(path_original_df, generated_papers_path, fold=0, specifier=""):
@@ -303,22 +320,22 @@ def plot_acc_n_classified(path_original_df,
                 mean_scores = compute_mean_results(scores)
 
                 if "Baseline (Reject)" not in results:
-                    results["Baseline (Reject)"] = {"acc": [], "std": []}
-                    results["Baseline (Reject)"]["acc"] = [mean_scores["baseline_all_rejected"]["accuracy"]["mean"]] * len(range_n)
+                    results["Baseline (Reject)"] = {"bal acc": [], "std": []}
+                    results["Baseline (Reject)"]["bal acc"] = [mean_scores["baseline_all_rejected"]["balanced_accuracy"]["mean"]] * len(range_n)
                     results["Baseline (Reject)"]["std"] = [0.0] * len(range_n)
                 if "Baseline (Random)" not in results:
-                    results["Baseline (Random)"] = {"acc": [], "std": []}
-                    results["Baseline (Random)"]["acc"] = [mean_scores["baseline_random"]["accuracy"]["mean"]] * len(range_n)
+                    results["Baseline (Random)"] = {"bal acc": [], "std": []}
+                    results["Baseline (Random)"]["bal acc"] = [mean_scores["baseline_random"]["balanced_accuracy"]["mean"]] * len(range_n)
                     results["Baseline (Random)"]["std"] = [0.0] * len(range_n)
                 if "Baseline (LLM)" not in results and test == "Direct":
-                    results["Baseline (LLM)"] = {"acc": [], "std": []}
-                    results["Baseline (LLM)"]["acc"] = [mean_scores["baseline_llm"]["accuracy"]["mean"]] * len(range_n)
+                    results["Baseline (LLM)"] = {"bal acc": [], "std": []}
+                    results["Baseline (LLM)"]["bal acc"] = [mean_scores["baseline_llm"]["balanced_accuracy"]["mean"]] * len(range_n)
                     results["Baseline (LLM)"]["std"] = [0.0] * len(range_n)
 
                 if test not in results:
-                    results[test] = {"acc": [], "std": []}
-                results[test]["acc"].append(mean_scores["top_bottom_n"]["accuracy"]["mean"])
-                results[test]["std"].append(mean_scores["top_bottom_n"]["accuracy"]["std"])
+                    results[test] = {"bal acc": [], "std": []}
+                results[test]["bal acc"].append(mean_scores["top_bottom_n"]["balanced_accuracy"]["mean"])
+                results[test]["std"].append(mean_scores["top_bottom_n"]["balanced_accuracy"]["std"])
 
         with open(f"plots/acc_n_classified/{conf_name}/{supp_path}raw_values.json", "w") as f:
             json.dump(results, f, indent=4)
@@ -332,17 +349,17 @@ def plot_acc_n_classified(path_original_df,
 
     test = "Baseline (Reject)"
     x_baseline = np.arange(0, 151, 1)
-    value = results[test]["acc"][0]
+    value = results[test]["bal acc"][0]
     y = [value] * len(x_baseline)
     ax.plot(x_baseline, y, linestyle="--", label="Baseline (Reject)", color=COLOR_BASELINE_REJECT)
     
     if not strong:
         test = "Baseline (Random)"
-        value = results[test]["acc"][0]
+        value = results[test]["bal acc"][0]
         y = [value] * len(x_baseline)
         ax.plot(x_baseline, y, linestyle="-.", label="Baseline (Random)", color=COLOR_BASELINE_REJECT)
         test = "Baseline (LLM)"
-        value = results[test]["acc"][0]
+        value = results[test]["bal acc"][0]
         y = [value] * len(x_baseline)
         ax.plot(x_baseline, y, linestyle=":", label="Baseline (LLM)", color=COLOR_BASELINE_REJECT)
 
@@ -352,7 +369,7 @@ def plot_acc_n_classified(path_original_df,
         if test.startswith("Baseline"):
             continue
         else:
-            means = np.array(results[test]["acc"])
+            means = np.array(results[test]["bal acc"])
             stds = np.array(results[test]["std"])
             ax.plot(range_n, means, '-', label=test, color=COLOR_MAPPING[test])#, marker='D', markersize=4)
             ax.fill_between(range_n, means - stds, means + stds, alpha=0.1, color=COLOR_MAPPING[test])
@@ -520,14 +537,14 @@ def plot_roc_and_acc_n_classified():
     # create two plots side by side for acc vs n and roc curve
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(cm_to_inch(20), cm_to_inch(6)))
 
-    baseline_reject = acc_values_strong["Baseline (Reject)"]["acc"][0]
+    baseline_reject = acc_values_strong["Baseline (Reject)"]["bal acc"][0]
     x = np.linspace(1, 50, 150)
     y = [baseline_reject] * len(x)
     ax1.plot(x, y, linestyle="--", label="Baseline (Reject)", color=COLOR_BASELINE_REJECT)
     for test in acc_values_strong:
         if test.startswith("Baseline") or test == "2 Hyp. (Accept)" or test == "2 Hyp. (Reject)":
             continue
-        means = np.array(acc_values_strong[test]["acc"])
+        means = np.array(acc_values_strong[test]["bal acc"])
         stds = np.array(acc_values_strong[test]["std"])
 
         if test == "2 Hyp.":
@@ -548,9 +565,9 @@ def plot_roc_and_acc_n_classified():
         spine.set_visible(False)
     
     ax1.grid(True, linestyle='--', alpha=0.5, linewidth=0.5)
-    ax1.set_ylim(0.58, 0.99)
+    ax1.set_ylim(0.48, 0.99)
     ax1.set_xlabel("$x$ (%)", fontsize=11)
-    ax1.set_ylabel("Accuracy", fontsize=11)
+    ax1.set_ylabel("Bal. Accuracy", fontsize=11)
 
     # plot roc curves
     ax2.plot(df_n_twice["mean_fpr"], df_n_twice["mean_tpr"], label="2 Hyp.", color=COLOR_2_HYP, linestyle='-')
@@ -1002,10 +1019,15 @@ def table_scores(conf_names: list, strong=False, show_all_subtests=True, x=50,
                  baselines = ["all_rejected", "llm"], cases_to_eval = ["all", "x"],
                  hyp_names = ["accepted", "rejected"]):
     fprec = 2
-    if strong:
-        supp_path = "strong_"
-    else:
-        supp_path = ""
+    supp_paths = []
+    for conf_name in conf_names:
+        if strong:
+            if conf_name == "ICLR 2026":
+                supp_paths.append("soft_")
+            else:
+                supp_paths.append("strong_")
+        else:
+            supp_paths.append("")
     
     if show_all_subtests:
         subtests = [
@@ -1018,14 +1040,14 @@ def table_scores(conf_names: list, strong=False, show_all_subtests=True, x=50,
             # "grading_critic_handcraft_features_injection_critic",
             # "grading_direct_handcraft_features_injection",
             "grading_critic_handcraft_features_critic",
-            "grading_critic_handcraft_features_reviewer",
+            ## "grading_critic_handcraft_features_reviewer",
             "grading_direct_handcraft_features"
         ]
     else:
         subtests = [
             "grading_twice_both_handcraft_features",
-            f"grading_twice_both_handcraft_features_{hyp_names[0]}",
-            f"grading_twice_both_handcraft_features_{hyp_names[1]}",
+            # f"grading_twice_both_handcraft_features_{hyp_names[0]}",
+            # f"grading_twice_both_handcraft_features_{hyp_names[1]}",
             # "grading_twice_both_handcraft_features_injection",
             "grading_critic_handcraft_features_critic",
             "grading_direct_handcraft_features"
@@ -1044,9 +1066,9 @@ def table_scores(conf_names: list, strong=False, show_all_subtests=True, x=50,
         "baseline_all_rejected": "All Reject",
         "baseline_random": "B. Random",
         "baseline_llm": "LLM Classif.",
-        "grading_twice_both_handcraft_features_injection": "2 Hyp. (Inj.)",
-        f"grading_twice_both_handcraft_features_injection_{hyp_names[0]}": "2 Hyp. (Inj. A.)",
-        f"grading_twice_both_handcraft_features_injection_{hyp_names[1]}": "2 Hyp. (Inj. R.)",
+        "grading_twice_both_handcraft_features_injection": "HypOC (Inj.)",
+        f"grading_twice_both_handcraft_features_injection_{hyp_names[0]}": "HypOC (Inj. A.)",
+        f"grading_twice_both_handcraft_features_injection_{hyp_names[1]}": "HypOC (Inj. R.)",
         "grading_critic_handcraft_features_injection_critic": "Judge (Inj.)",
         "grading_direct_handcraft_features_injection": "Direct (Inj.)",
     }
@@ -1055,41 +1077,53 @@ def table_scores(conf_names: list, strong=False, show_all_subtests=True, x=50,
         "accuracy": "\\textbf{Acc.}",
         "precision": "\\textbf{Prec.}",
         "recall": "\\textbf{Rec.}",
-        "f1_score": "\\textbf{F1}"
+        "f1_score": "\\textbf{F1}",
+        "balanced_accuracy": "\\textbf{Bal. Acc.}",
     }
 
     cases_names_mapping = {
         "all": "All Classified",
-        "x": f"x = {x}\%"
+        "x": f"x = {x}\%",
+        "top_n": f"Top Classified"
     }
 
     # load all scores, get the best scores depending on the method
     all_scores = {}
     best_scores = {}
-    for conf_name in conf_names:
-        all_scores[conf_name] = {"all" : {}, "x": {}, "spearman": {}, "auc_score": {}}
-        best_scores[conf_name] = {"all": {}, "x": {}}
+    for conf_id, conf_name in enumerate(conf_names):
+        all_scores[conf_name] = {"all" : {}, "x": {}, "top_n": {}, "spearman": {}, "auc_score": {}}
+        best_scores[conf_name] = {"all": {}, "x": {}, "top_n": {}}
         for subtest in subtests:
             
             if subtest.startswith("baseline"):
                 continue
             
             if strong and (conf_name == "NeurIPS 2025" or conf_name == "ICML 2025"):
-                path = f"evaluations/{conf_name}/very_{supp_path}{subtest}.json"
+                path = f"evaluations/{conf_name}/very_{supp_paths[conf_id]}{subtest}.json"
             else:
-                path = f"evaluations/{conf_name}/{supp_path}{subtest}.json"
+                path = f"evaluations/{conf_name}/{supp_paths[conf_id]}{subtest}.json"
             with open(path, "r") as f:
                 scores = json.load(f)
             
-            if "baseline_all_rejected" not in all_scores[conf_name]["all"] and "all_rejected" in baselines:
+            # if "baseline_all_rejected" not in all_scores[conf_name]["all"] and "all_rejected" in baselines:
+            #     all_scores[conf_name]["all"]["baseline_all_rejected"] = scores["mean_scores"]["baseline_all_rejected"]
+            if "all_rejected" in baselines:
                 all_scores[conf_name]["all"]["baseline_all_rejected"] = scores["mean_scores"]["baseline_all_rejected"]
+                all_scores[conf_name]["x"]["baseline_all_rejected"] = scores["mean_scores"]["baseline_all_rejected"]
+                all_scores[conf_name]["top_n"]["baseline_all_rejected"] = scores["mean_scores"]["baseline_all_rejected"]
+
             if "baseline_random" not in all_scores[conf_name]["all"] and "random" in baselines:
                 all_scores[conf_name]["all"]["baseline_random"] = scores["mean_scores"]["baseline_random"]
-            if "baseline_llm" not in all_scores[conf_name]["all"] and subtest == "grading_direct_handcraft_features" and "llm" in baselines:
-                all_scores[conf_name]["all"]["baseline_llm"] = scores["mean_scores"]["baseline_llm"]
+            # if "baseline_llm" not in all_scores[conf_name]["all"] and subtest == "grading_direct_handcraft_features" and "llm" in baselines:
+            #     all_scores[conf_name]["all"]["baseline_llm"] = scores["mean_scores"]["baseline_llm"]
+            if "llm" in baselines and subtest == "grading_direct_handcraft_features":
+                all_scores[conf_name]["all"]["baseline_llm"] = scores["mean_scores"]["baseline_llm"]["all"]
+                all_scores[conf_name]["x"]["baseline_llm"] = scores["mean_scores"]["baseline_llm"]["top_bottom_n"]
+                all_scores[conf_name]["top_n"]["baseline_llm"] = scores["mean_scores"]["baseline_llm"]["top_n"]
 
             all_scores[conf_name]["all"][subtest] = scores["mean_scores"]["all"]
             all_scores[conf_name]["x"][subtest] = scores["mean_scores"]["top_bottom_n"]
+            all_scores[conf_name]["top_n"][subtest] = scores["mean_scores"]["top_n"]
             if show_spearman:
                 all_scores[conf_name]["spearman"][subtest] = scores["mean_scores"]["spearman_correlation"]
             if show_auc:
@@ -1097,7 +1131,7 @@ def table_scores(conf_names: list, strong=False, show_all_subtests=True, x=50,
 
     # get best scores for each metric regading the methods and conferences
     for conf_name in conf_names:
-        for metric in ["accuracy", "precision", "recall", "f1_score"]:
+        for metric in metrics: #["accuracy", "precision", "recall", "f1_score"]:
             # for all classif
             best = -1
             for subtest in subtests:
@@ -1106,11 +1140,21 @@ def table_scores(conf_names: list, strong=False, show_all_subtests=True, x=50,
                     best = value
                     best_scores[conf_name]["all"][metric] = value
 
+            # for top n classif
+            best = -1
+            for subtest in subtests:
+                # if subtest.startswith("baseline"):
+                #     continue
+                value = all_scores[conf_name]["top_n"][subtest][metric]["mean"]
+                if value > best:
+                    best = value
+                    best_scores[conf_name]["top_n"][metric] = value
+
             # for top_n classif
             best = -1
             for subtest in subtests:
-                if subtest.startswith("baseline"):
-                    continue
+                # if subtest.startswith("baseline"):
+                #     continue
                 value = all_scores[conf_name]["x"][subtest][metric]["mean"]
                 if value > best:
                     best = value
@@ -1145,8 +1189,14 @@ def table_scores(conf_names: list, strong=False, show_all_subtests=True, x=50,
 
     cols = ""
     for i in range(n_cols):
-        if i == 2 or i == 2 + n_metrics or (i == n_cols -1 and (show_spearman and not show_auc)) or (i == n_cols - 1 and (not show_spearman and show_auc)) or (i == n_cols -2 and show_spearman and show_auc):
+        if i == 2 or \
+                i == 2 + n_metrics or \
+                len(cases_to_eval) == 3 and i == 2 + n_metrics * 2 or \
+                (i == n_cols -1 and (show_spearman and not show_auc)) or \
+                (i == n_cols - 1 and (not show_spearman and show_auc)) or \
+                (i == n_cols -2 and show_spearman and show_auc):
             cols += "|"
+        
         if i >= 2:
             cols += "c"
         else:
@@ -1168,7 +1218,7 @@ def table_scores(conf_names: list, strong=False, show_all_subtests=True, x=50,
     table = table[:-2]  # remove last &
     table += "\\\\\n\\hline\n"
 
-    if cases_to_eval == ["x"]:
+    if cases_to_eval == ["x"] or cases_to_eval == ["top_n"]:
         # remove the baselines that do not make sense
         subtests = [s for s in subtests if not s.startswith("baseline")]
 
@@ -1181,9 +1231,9 @@ def table_scores(conf_names: list, strong=False, show_all_subtests=True, x=50,
 
                 case_eval = cases_to_eval[i // n_metrics]
 
-                if subtest.startswith("baseline") and case_eval == "x":
-                    table += "- & "
-                    continue
+                # if subtest.startswith("baseline") and (case_eval == "x" or case_eval == "top_n"):
+                #     table += "- & "
+                #     continue
 
                 value = all_scores[conf_name][case_eval][subtest][metric]["mean"]
                 std = all_scores[conf_name][case_eval][subtest][metric]["std"]
@@ -1236,6 +1286,262 @@ def table_scores(conf_names: list, strong=False, show_all_subtests=True, x=50,
     return table
 
 
+def table_scores_llms_single_conf(conf_name: str,
+                                  llm_names: list,
+                                  strong=True,
+                                  x=50,
+                                  show_all_subtests=False,
+                                  metrics=["accuracy", "precision", "recall", "f1_score"],
+                                  show_spearman=True,
+                                  show_auc=True,
+                                  baselines=["all_rejected", "llm"],
+                                  cases_to_eval=["all", "x"],
+                                  hyp_names=["accepted", "rejected"],):
+    
+    fprec = 2
+    if strong:
+        supp_path = "strong_"
+    else:
+        supp_path = ""
+    
+    if show_all_subtests:
+        subtests = [
+            # "grading_twice_both_handcraft_features",
+            # f"grading_twice_both_handcraft_features_{hyp_names[0]}",
+            # f"grading_twice_both_handcraft_features_{hyp_names[1]}",
+            "grading_twice_both_handcraft_features_injection",              
+            # "grading_twice_both_handcraft_features_injection_accepted",     
+            # "grading_twice_both_handcraft_features_injection_rejected",
+            "grading_critic_handcraft_features_injection_critic",
+            "grading_direct_handcraft_features_injection",
+            # "grading_critic_handcraft_features_critic",
+            # "grading_critic_handcraft_features_reviewer",
+            # "grading_direct_handcraft_features"
+        ]
+    else:
+        subtests = [
+            "grading_twice_both_handcraft_features",
+            # "grading_twice_both_handcraft_features_injection",
+            "grading_critic_handcraft_features_critic",
+            "grading_direct_handcraft_features"
+        ]
+    
+    for baseline in baselines:
+        subtests.append(f"baseline_{baseline}")
+
+    tests_names_mapping = {
+        "grading_twice_both_handcraft_features": "HypOC",
+        f"grading_twice_both_handcraft_features_{hyp_names[0]}": "HypOC (A.)",
+        f"grading_twice_both_handcraft_features_{hyp_names[1]}": "HypOC (R.)",
+        "grading_critic_handcraft_features_critic": "Judge",
+        "grading_critic_handcraft_features_reviewer": "Judge (Rev.)",
+        "grading_direct_handcraft_features": "Direct",
+        "baseline_all_rejected": "B. All Reject",
+        "baseline_random": "B. Random",
+        "baseline_llm": "B. LLM",
+        "grading_twice_both_handcraft_features_injection": "HypOC (Inj.)",
+        f"grading_twice_both_handcraft_features_injection_{hyp_names[0]}": "HypOC (Inj. A.)",
+        f"grading_twice_both_handcraft_features_injection_{hyp_names[1]}": "HypOC (Inj. R.)",
+        "grading_critic_handcraft_features_injection_critic": "Judge (Inj.)",
+        "grading_direct_handcraft_features_injection": "Direct (Inj.)",
+    }
+
+    llm_names_mapping = {
+        "llama3": "LLaMA 3",
+        "phi4": "Phi-4",
+        "gemma4": "Gemma 4",
+        "qwen3": "Qwen 3"
+    }
+
+    metrics_names_mapping = {
+        "accuracy": "\\textbf{Acc.}",
+        "precision": "\\textbf{Prec.}",
+        "recall": "\\textbf{Rec.}",
+        "f1_score": "\\textbf{F1}",
+        "balanced_accuracy": "\\textbf{Bal. Acc.}"
+    }
+
+    cases_names_mapping = {
+        "all": "All Classified",
+        "x": f"x = {x}\%"
+    }
+
+    # load all scores, get the best scores depending on the method
+    all_scores = {}
+    best_scores = {}
+    for llm_name in llm_names:
+        all_scores[llm_name] = {"all" : {}, "x": {}, "spearman": {}, "auc_score": {}}
+        best_scores[llm_name] = {"all": {}, "x": {}}
+
+        if llm_name == "llama3":
+            llm_tag = ""
+        else:
+            llm_tag = f"_{llm_name}"
+
+        for subtest in subtests:
+            if subtest.startswith("baseline"):
+                continue
+            
+            path = f"evaluations/{conf_name}/{supp_path}{subtest}{llm_tag}.json"
+            with open(path, "r") as f:
+                scores = json.load(f)
+            
+            if "baseline_all_rejected" not in all_scores[llm_name]["all"] and "all_rejected" in baselines:
+                all_scores[llm_name]["all"]["baseline_all_rejected"] = scores["mean_scores"]["baseline_all_rejected"]
+            if "baseline_random" not in all_scores[llm_name]["all"] and "random" in baselines:
+                all_scores[llm_name]["all"]["baseline_random"] = scores["mean_scores"]["baseline_random"]
+            if "baseline_llm" not in all_scores[llm_name]["all"] and subtest == "grading_direct_handcraft_features" and "llm" in baselines:
+                all_scores[llm_name]["all"]["baseline_llm"] = scores["mean_scores"]["baseline_llm"]
+
+            all_scores[llm_name]["all"][subtest] = scores["mean_scores"]["all"]
+            all_scores[llm_name]["x"][subtest] = scores["mean_scores"]["top_bottom_n"]
+            if show_spearman:
+                all_scores[llm_name]["spearman"][subtest] = scores["mean_scores"]["spearman_correlation"]
+            if show_auc:
+                all_scores[llm_name]["auc_score"][subtest] = scores["mean_scores"]["auc_score"]
+
+    # get best scores for each metric regading the methods and conferences
+    for llm_name in llm_names:
+        for metric in metrics:    #["accuracy", "precision", "recall", "f1_score"]:
+            # for all classif
+            best = -1
+            for subtest in subtests:
+                print(llm_name, subtest, metric)
+                value = all_scores[llm_name]["all"][subtest][metric]["mean"]
+                if value > best:
+                    best = value
+                    best_scores[llm_name]["all"][metric] = value
+
+            # for top_n classif
+            best = -1
+            for subtest in subtests:
+                if subtest.startswith("baseline"):
+                    continue
+                value = all_scores[llm_name]["x"][subtest][metric]["mean"]
+                if value > best:
+                    best = value
+                    best_scores[llm_name]["x"][metric] = value
+
+            # for spearman
+            if show_spearman:
+                best = -1
+                for subtest in subtests:
+                    if subtest.startswith("baseline"):
+                        continue
+                    value = all_scores[llm_name]["spearman"][subtest]["mean"]
+                    if value > best:
+                        best = value
+                        best_scores[llm_name]["spearman"] = value
+            
+            # for auc
+            if show_auc:
+                best = -1
+                for subtest in subtests:
+                    if subtest.startswith("baseline"):
+                        continue
+                    value = all_scores[llm_name]["auc_score"][subtest]["mean"]
+                    if value > best:
+                        best = value
+                        best_scores[llm_name]["auc_score"] = value
+
+    # print latex table
+
+    n_metrics = len(metrics)
+    n_cols = len(metrics) * len(cases_to_eval) + 2 + int(show_spearman) + int(show_auc)
+
+    cols = ""
+    for i in range(n_cols):
+        if i == 2 or i == 2 + n_metrics or (i == n_cols -1 and (show_spearman and not show_auc)) or (i == n_cols - 1 and (not show_spearman and show_auc)) or (i == n_cols -2 and show_spearman and show_auc):
+            cols += "|"
+        if i >= 2:
+            cols += "c"
+        else:
+            cols += "l"
+
+    table = f"\\begin{{tabular}}{{{cols}}}\n"
+    table += "& & "
+    for case_to_eval in cases_to_eval:
+        col_name = cases_names_mapping[case_to_eval]
+        table += f"\\multicolumn{{{n_metrics}}}{{c}}{{{col_name}}} & "
+    table += "\\\\\n"
+    table += "& & "
+    for metric in metrics * len(cases_to_eval):
+        table += f"{metrics_names_mapping[metric]} & "
+    if show_spearman:
+        table += "\\textbf{Spearman} & "
+    if show_auc:
+        table += "\\textbf{AUC} & "
+    table = table[:-2]  # remove last &
+    table += "\\\\\n\\hline\n"
+
+    if cases_to_eval == ["x"]:
+        # remove the baselines that do not make sense
+        subtests = [s for s in subtests if not s.startswith("baseline")]
+
+    for llm_name in llm_names:
+        table += f"\\multirow{{{len(subtests)}}}{{*}}{{\\rotatebox[origin=c]{{90}}{{{llm_names_mapping[llm_name]}}}}}"
+        for idx_subtest, subtest in enumerate(subtests):
+
+            table += f" & {tests_names_mapping[subtest]} & "
+            for i, metric in enumerate(metrics * len(cases_to_eval)):
+
+                case_eval = cases_to_eval[i // n_metrics]
+
+                if subtest.startswith("baseline") and case_eval == "x":
+                    table += "- & "
+                    continue
+
+                value = all_scores[llm_name][case_eval][subtest][metric]["mean"]
+                std = all_scores[llm_name][case_eval][subtest][metric]["std"]
+                best_value = best_scores[llm_name][case_eval][metric]
+                if value == best_value:
+                    table += f"\\textbf{{{value:.{fprec}f}}} {{\\tiny $\\pm$ {{{std:.{fprec}f}}} }} & "
+                else:
+                    table += f"{value:.{fprec}f} {{\\tiny $\\pm$ {{{std:.{fprec}f}}} }} & "
+            if show_spearman:
+                if subtest.startswith("baseline"):
+                    table += "-"
+                    if show_auc:
+                        table += " & "
+                else:    
+                    value = all_scores[llm_name]["spearman"][subtest]["mean"]
+                    std = all_scores[llm_name]["spearman"][subtest]["std"]
+                    best_value = best_scores[llm_name]["spearman"]
+                    if value == best_value:
+                        table += f"\\textbf{{{value:.{fprec}f}}} {{\\tiny $\\pm$ {{{std:.{fprec}f}}} }}"
+                    else:
+                        table += f"{value:.{fprec}f} {{\\tiny $\\pm$ {{{std:.{fprec}f}}} }}"
+                    if show_auc:
+                        table += " & "
+            if show_auc:
+                if subtest.startswith("baseline"):
+                    table += "-"
+                else:    
+                    value = all_scores[llm_name]["auc_score"][subtest]["mean"]
+                    std = all_scores[llm_name]["auc_score"][subtest]["std"]
+                    best_value = best_scores[llm_name]["auc_score"]
+                    if value == best_value:
+                        table += f"\\textbf{{{value:.{fprec}f}}} {{\\tiny $\\pm$ {{{std:.{fprec}f}}} }}"
+                    else:
+                        table += f"{value:.{fprec}f} {{\\tiny $\\pm$ {{{std:.{fprec}f}}} }}"
+            else:
+                table = table[:-2]  # remove last &
+            table += "\\\\\n"
+
+            if idx_subtest + 1 < len(subtests):
+                if not subtest.startswith("baseline") and subtests[idx_subtest + 1].startswith("baseline"):
+                    table += f"\\cdashline{{2-{n_cols}}}\n"
+
+        table += "\\hline\n"
+
+    table = table[:-7]  # remove last hline
+    table += "\\end{tabular}"
+    print()
+    print(table)
+    print()
+    return table
+
+
 
 
 
@@ -1251,17 +1557,21 @@ if __name__ == "__main__":
 
     # plot_roc_and_acc_n_classified()
 
+    # conf = "results/ICLR 2025"
+    # conf = "results/qwen3/ICLR 2025"
+    # conf = "results/ICLR 2026"
+    # llm_name = "qwen3"
 
     ### SYCOPHANCY PCA ###
     # for i in range(3):
-    #     plot_pca_sycophancy(path_conf="results/ICLR 2025", strong=False, fold=i)
-    #     plot_pca_sycophancy(path_conf="results/ICLR 2025", strong=True, fold=i)
+    #     plot_pca_sycophancy(path_conf=conf, strong=False, fold=i, llm_name=llm_name)
+    #     plot_pca_sycophancy(path_conf=conf, strong=True, fold=i, llm_name=llm_name)
 
 
     ### SYCOPHANCY DISTRIB ###
     # for i in range(3):
-    #     plot_distrib_sycophancy(path_conf="results/ICLR 2025", strong=False, fold=i)
-    #     plot_distrib_sycophancy(path_conf="results/ICLR 2025", strong=True, fold=i)
+    #     plot_distrib_sycophancy(path_conf=conf, strong=False, fold=i, llm_name=llm_name)
+    #     plot_distrib_sycophancy(path_conf=conf, strong=True, fold=i, llm_name=llm_name)
 
 
     ### PCA WITH TRUE LABELS ###
@@ -1307,6 +1617,8 @@ if __name__ == "__main__":
     # plot_roc_curve("iclr25_papers_strong.csv", "results/ICLR 2025/strong_grading_twice_both_handcraft_features", n_folds=3, specifier="")
     # plot_roc_curve("iclr25_papers.csv", "results/ICLR 2025/grading_twice_both_handcraft_features", n_folds=3, specifier="")
 
+    # plot_roc_and_acc_n_classified()
+
 
     ### ALL ROC CURVES ###
     # plot_all_roc_curves("iclr25_papers_strong.csv", "results/ICLR 2025", strong=True)
@@ -1314,26 +1626,45 @@ if __name__ == "__main__":
 
 
     ### TABLE SCORES ###
-    confs = ["ICLR 2024", "ICLR 2025", "NeurIPS 2025"]
-    # confs = ["ICLR 24-25"]
-    # confs = ["ICLR 2025"]
+    # confs = ["ICLR 2024", "ICLR 2025", "NeurIPS 2025"]
+    confs = ["ICLR 24-25"]
+    # # confs = ["ICLR 2025"]
     # confs = ["rotten_tomatoes", "yelp_reviews"]
     table = table_scores(conf_names=confs,
-                         strong=True,
+                         strong=False,
                          x=15,
-                         show_all_subtests=False,
-                         metrics=["accuracy", "precision", "recall", "f1_score"],
+                         show_all_subtests=True,
+                         metrics=["balanced_accuracy", "precision", "recall", "f1_score"],
                          show_spearman=True,
                          show_auc=True,
                          baselines=["all_rejected", "llm"],
-                         cases_to_eval=["all", "x"],
+                         cases_to_eval= ["all", "x"], #["all", "x", "top_n"],
                          hyp_names=["accepted", "rejected"],
                         #  hyp_names=["positive", "negative"]
                          )
 
-    with open(f"plots/tables/table_all_strong.txt", "w") as f:
+    filename = f"plots/tables/table_iclr_2425_full.txt"
+    with open(filename, "w") as f:
     # with open(f"plots/tables/table_complete_iclr2425.txt", "w") as f:
         f.write(table)
+    print(f"Table saved to {filename}")
+
+    ### TABLE SCORES FOR LLMS SINGLE CONF ###
+    # conf_name = "ICLR 2025"
+    # llm_names = ["llama3", "phi4", "qwen3"]
+    # table = table_scores_llms_single_conf(conf_name=conf_name,
+    #                                       llm_names=llm_names,
+    #                                       strong=True,
+    #                                       x=15,
+    #                                       show_all_subtests=False,
+    #                                       metrics= ["balanced_accuracy", "precision", "recall", "f1_score"], #["accuracy", "precision", "recall", "f1_score"],
+    #                                       show_spearman=True,
+    #                                       show_auc=True,
+    #                                       baselines=["all_rejected", "llm"],
+    #                                       cases_to_eval=["x"], #["all", "x"],
+    #                                       hyp_names=["accepted", "rejected"])
+    # with open(f"plots/tables/table_iclr_25_llms_strong_small.txt", "w") as f:
+    #     f.write(table)
 
 
 

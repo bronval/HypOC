@@ -1,0 +1,16 @@
+\begin{tabular}{ll|cc|cc}
+& & \multicolumn{2}{c}{x = 15\%} & \\
+& & \textbf{Bal. Acc.} & \textbf{F1} & \textbf{Spearman} & \textbf{AUC} \\
+\hline
+\multirow{3}{*}{\rotatebox[origin=c]{90}{LLaMA 3}} & 2 Hyp. & \textbf{0.85} {\tiny $\pm$ {0.02} } & \textbf{0.81} {\tiny $\pm$ {0.05} } & \textbf{0.46} {\tiny $\pm$ {0.01} } & \textbf{0.77} {\tiny $\pm$ {0.01} }\\
+ & Judge & 0.71 {\tiny $\pm$ {0.04} } & 0.65 {\tiny $\pm$ {0.03} } & 0.26 {\tiny $\pm$ {0.02} } & 0.68 {\tiny $\pm$ {0.02} }\\
+ & Direct & 0.79 {\tiny $\pm$ {0.03} } & 0.72 {\tiny $\pm$ {0.04} } & 0.35 {\tiny $\pm$ {0.07} } & 0.70 {\tiny $\pm$ {0.02} }\\
+\hline
+\multirow{3}{*}{\rotatebox[origin=c]{90}{Phi-4}} & 2 Hyp. & \textbf{0.86} {\tiny $\pm$ {0.02} } & \textbf{0.83} {\tiny $\pm$ {0.05} } & \textbf{0.46} {\tiny $\pm$ {0.03} } & \textbf{0.79} {\tiny $\pm$ {0.02} }\\
+ & Judge & 0.78 {\tiny $\pm$ {0.03} } & 0.71 {\tiny $\pm$ {0.07} } & 0.33 {\tiny $\pm$ {0.07} } & 0.71 {\tiny $\pm$ {0.03} }\\
+ & Direct & 0.83 {\tiny $\pm$ {0.02} } & 0.79 {\tiny $\pm$ {0.03} } & 0.38 {\tiny $\pm$ {0.06} } & 0.71 {\tiny $\pm$ {0.03} }\\
+\hline
+\multirow{3}{*}{\rotatebox[origin=c]{90}{Qwen 3}} & 2 Hyp. & 0.90 {\tiny $\pm$ {0.03} } & \textbf{0.87} {\tiny $\pm$ {0.04} } & \textbf{0.55} {\tiny $\pm$ {0.04} } & \textbf{0.82} {\tiny $\pm$ {0.02} }\\
+ & Judge & 0.77 {\tiny $\pm$ {0.04} } & 0.72 {\tiny $\pm$ {0.05} } & 0.33 {\tiny $\pm$ {0.06} } & 0.69 {\tiny $\pm$ {0.03} }\\
+ & Direct & \textbf{0.90} {\tiny $\pm$ {0.02} } & 0.87 {\tiny $\pm$ {0.05} } & 0.54 {\tiny $\pm$ {0.02} } & 0.81 {\tiny $\pm$ {0.02} }\\
+\end{tabular}

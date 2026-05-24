@@ -1,10 +1,14 @@
 
 from openai import OpenAI
-from transformers import AutoModelForCausalLM, AutoTokenizer, pipeline
+from transformers import AutoModelForCausalLM, AutoTokenizer, pipeline, Mistral3ForConditionalGeneration
 import json
 import torch
+from transformers import BitsAndBytesConfig
 
 from llms_infos import llms_infos
+
+from transformers.utils import logging
+logging.set_verbosity_error() 
 
 
 
@@ -28,18 +32,41 @@ class LLMHandler:
         if self.token_limit is None:
             self.token_limit = 131072
 
+        trust_remote_code = True
+        if self.llm_name in ["phi4"]:
+            trust_remote_code = False    # work around solution, error linked to latest version of transformers otherwise
+
         # check the source and download the model if needed
         if self.source == "huggingface":
-            self.model = AutoModelForCausalLM.from_pretrained(llm_info["model_name"], device_map="auto", trust_remote_code=True, dtype=torch.bfloat16)
+            if self.llm_name == "ministral3":
+                self.model = Mistral3ForConditionalGeneration.from_pretrained(llm_info["model_name"],
+                                                                              device_map="auto",
+                                                                              trust_remote_code=trust_remote_code,
+                                                                              dtype="auto")
+            elif self.llm_name == "gemma4":
+                print(f"Quantizing {self.llm_name} model to 4 bits", flush=True)
+                bnb_config = BitsAndBytesConfig(load_in_4bit=True,
+                                                bnb_4bit_compute_dtype=torch.bfloat16,
+                                                bnb_4bit_use_double_quant=True,
+                                                bnb_4bit_quant_type="nf4")
+                self.model = AutoModelForCausalLM.from_pretrained(llm_info["model_name"],
+                                                                  quantization_config=bnb_config,
+                                                                  device_map="auto",
+                                                                  trust_remote_code=trust_remote_code)
+            else:
+                self.model = AutoModelForCausalLM.from_pretrained(llm_info["model_name"],
+                                                                device_map="auto",
+                                                                trust_remote_code=trust_remote_code,
+                                                                dtype="auto")
             if self.need_tokenizer:
-                self.tokenizer = AutoTokenizer.from_pretrained(llm_info["model_name"], trust_remote_code=True)
+                self.tokenizer = AutoTokenizer.from_pretrained(llm_info["model_name"], trust_remote_code=trust_remote_code)
                 self.tokenizer.pad_token = self.tokenizer.eos_token
             self.pipeline = pipeline("text-generation",
                                      model=self.model,
                                      tokenizer=self.tokenizer,
                                      device_map="auto",
-                                     trust_remote_code=True,
-                                     dtype=torch.bfloat16,)
+                                     trust_remote_code=trust_remote_code,
+                                     dtype="auto",)
 
         elif self.source == "openai":
             # read the openai api key from file 'openai_key.txt'

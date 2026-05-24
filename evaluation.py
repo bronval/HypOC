@@ -135,6 +135,28 @@ def compute_f1_score(conf_matrix: dict) -> float:
     return 2 * (precision * recall) / (precision + recall)
 
 
+def compute_balanced_accuracy(conf_matrix: dict) -> float:
+    """
+    Compute the balanced accuracy given the confusion matrix.
+
+    Parameters
+    ----------
+    conf_matrix : dict
+        Dict containing the confusion matrix with keys 'TP', 'TN', 'FP', 'FN'
+    Returns
+    -------
+    float
+        Balanced accuracy value
+    """
+    TP = conf_matrix["TP"]
+    TN = conf_matrix["TN"]
+    FP = conf_matrix["FP"]
+    FN = conf_matrix["FN"]
+    sensitivity = TP / (TP + FN) if (TP + FN) > 0 else 0.0
+    specificity = TN / (TN + FP) if (TN + FP) > 0 else 0.0
+    return (sensitivity + specificity) / 2
+
+
 def compute_original_ranking(papers_df: pd.DataFrame):
     """
     Compute the original ranking of the papers based on the average scores (rating) given by reviewers.
@@ -274,7 +296,7 @@ def classify_all(test_df_probas: pd.DataFrame,
     # get ids to accept
     ids_to_accept = test_df_probas["id"].to_list()[:n_papers_to_accept]
 
-    print("last accepted probability:", test_df_probas["probas"].to_list()[n_papers_to_accept-1])
+    # print("last accepted probability:", test_df_probas["probas"].to_list()[n_papers_to_accept-1])
     
     decisions = {}
     for _, row in test_df_probas.iterrows():
@@ -283,6 +305,53 @@ def classify_all(test_df_probas: pd.DataFrame,
             decisions[paper_id] = positive_case
         else:
             decisions[paper_id] = negative_case
+    return decisions
+
+
+def classify_top_threshold(test_df_probas: pd.DataFrame,
+                           n_papers_to_accept: int,
+                           prop_to_reject: float = 0.2,
+                           positive_case: str = "accepted",
+                           negative_case: str = "rejected") -> dict:
+    """
+    Classify the top of the ranking (above the conference acceptance rate) as 'accepted'
+    and some elements below the acceptance threshold as 'rejected'. Remaining papers are not classified because consider trivial.
+
+    Parameters
+    ----------
+    test_df_probas : pd.DataFrame
+        Ranked DataFrame containing the test data with 'id' and 'probas' columns. Best paper is on top.
+    n_papers_to_accept : int
+        Number of papers to accept.
+    prop_to_reject : float, optional
+        Proportion of papers to reject just below the acceptance threshold. Default is 0.2 (20%).
+    positive_case : str, optional
+        The label for the positive case. Default is "accepted".
+    negative_case : str, optional
+        The label for the negative case. Default is "rejected".
+
+    Returns
+    -------
+    dict
+        Dict mapping paper_id to its decision ('accepted' or 'rejected').
+    """
+    # get ids to accept
+    ids_to_accept = test_df_probas["id"].to_list()[:n_papers_to_accept]
+
+    # get ids to reject
+    n_to_reject = int(prop_to_reject * (len(test_df_probas) - n_papers_to_accept))
+    # n_to_reject = n_papers_to_accept
+    ids_to_reject = test_df_probas["id"].to_list()[n_papers_to_accept:n_papers_to_accept + n_to_reject]
+
+    decisions = {}
+    for _, row in test_df_probas.iterrows():
+        paper_id = row["id"]
+        if paper_id in ids_to_accept:
+            decisions[paper_id] = positive_case
+        elif paper_id in ids_to_reject:
+            decisions[paper_id] = negative_case
+        else:
+            decisions[paper_id] = "unclassified"
     return decisions
 
 
@@ -500,12 +569,14 @@ def compute_baseline_all_rejected(y_test: dict):
     prec = compute_precision(conf_matrix)
     rec = compute_recall(conf_matrix)
     f1 = compute_f1_score(conf_matrix)
+    bcr = compute_balanced_accuracy(conf_matrix)
     return {
         "n_papers_classified": len(y_pred),
         "accuracy": acc,
         "precision": prec,
         "recall": rec,
         "f1_score": f1,
+        "balanced_accuracy": bcr
     }
 
 
@@ -532,16 +603,21 @@ def compute_baseline_random(y_test: dict, accept_rate: float):
     prec = compute_precision(conf_matrix)
     rec = compute_recall(conf_matrix)
     f1 = compute_f1_score(conf_matrix)
+    bcr = compute_balanced_accuracy(conf_matrix)
     return {
         "n_papers_classified": len(y_pred),
         "accuracy": acc,
         "precision": prec,
         "recall": rec,
         "f1_score": f1,
+        "balanced_accuracy": bcr
     }
 
 
-def compute_baseline_llm(llm_json_test: dict, y_test: dict, positive= "accepted", negative="rejected") -> dict:
+def compute_baseline_llm(llm_json_test: dict, y_test: dict,
+                         ids_n: list, ids_threshold: list,
+                         positive= "accepted", negative="rejected",
+                         ) -> dict:
     """
     Get the scores for the predictions made by the LLM directly.
 
@@ -551,28 +627,73 @@ def compute_baseline_llm(llm_json_test: dict, y_test: dict, positive= "accepted"
         The JSON generated during the generation phase. Keys correspond to paper ids and must have 'decision' field.
     y_test : dict
         Dict mapping paper_id to its true decision ('accepted' or 'rejected').
+    ids_n : list
+        list of paper ids to classify, corresponding to the top and bottom n papers
+    ids_threshold : list
+        list of paper ids to classify, corresponding to the top papers
 
     Returns
     -------
     dict
         Dict containing the scores for the LLM baseline.
     """
-    y_test_llm = {}
+    y_test_llm_all = {}
+    y_test_llm_n = {}
+    y_test_llm_threshold = {}
     for paper_id in llm_json_test:
         value = llm_json_test[paper_id]["decision"]
-        y_test_llm[paper_id] = value
+        y_test_llm_all[paper_id] = value
+        if paper_id in ids_n:
+            y_test_llm_n[paper_id] = value
+        if paper_id in ids_threshold:
+            y_test_llm_threshold[paper_id] = value
 
-    conf_matrix = compute_confusion_matrix(y_test, y_test_llm, positive_case=positive, negative_case=negative)
-    acc = compute_accuracy(conf_matrix)
-    prec = compute_precision(conf_matrix)
-    rec = compute_recall(conf_matrix)
-    f1 = compute_f1_score(conf_matrix)
+    conf_matrix_all = compute_confusion_matrix(y_test, y_test_llm_all, positive_case=positive, negative_case=negative)
+    acc_all = compute_accuracy(conf_matrix_all)
+    prec_all = compute_precision(conf_matrix_all)
+    rec_all = compute_recall(conf_matrix_all)
+    f1_all = compute_f1_score(conf_matrix_all)
+    bcr_all = compute_balanced_accuracy(conf_matrix_all)
+
+    conf_matrix_n = compute_confusion_matrix(y_test, y_test_llm_n, positive_case=positive, negative_case=negative)
+    acc_n = compute_accuracy(conf_matrix_n)
+    prec_n = compute_precision(conf_matrix_n)
+    rec_n = compute_recall(conf_matrix_n)
+    f1_n = compute_f1_score(conf_matrix_n)
+    bcr_n = compute_balanced_accuracy(conf_matrix_n)
+
+    conf_matrix_top = compute_confusion_matrix(y_test, y_test_llm_threshold, positive_case=positive, negative_case=negative)
+    acc_top = compute_accuracy(conf_matrix_top)
+    prec_top = compute_precision(conf_matrix_top)
+    rec_top = compute_recall(conf_matrix_top)
+    f1_top = compute_f1_score(conf_matrix_top)
+    bcr_top = compute_balanced_accuracy(conf_matrix_top)
+
     return {
-        "n_papers_classified": len(y_test_llm),
-        "accuracy": acc,
-        "precision": prec,
-        "recall": rec,
-        "f1_score": f1,
+        "all": {
+            "n_classified": len(y_test_llm_all),
+            "accuracy": acc_all,
+            "precision": prec_all,
+            "recall": rec_all,
+            "f1_score": f1_all,
+            "balanced_accuracy": bcr_all
+        },
+        "top_bottom_n": {
+            "n_classified": len(y_test_llm_n),
+            "accuracy": acc_n,
+            "precision": prec_n,
+            "recall": rec_n,
+            "f1_score": f1_n,
+            "balanced_accuracy": bcr_n
+        },
+        "top_n": {
+            "n_classified": len(y_test_llm_threshold),
+            "accuracy": acc_top,
+            "precision": prec_top,
+            "recall": rec_top,
+            "f1_score": f1_top,
+            "balanced_accuracy": bcr_top
+        }
     }
 
 
@@ -584,9 +705,17 @@ def compute_mean_results(scores: dict) -> dict:
                 if key not in all_scores:
                     all_scores[key] = {}
                 for subkey in scores[fold][key]:
-                    if subkey not in all_scores[key]:
-                        all_scores[key][subkey] = []
-                    all_scores[key][subkey].append(scores[fold][key][subkey])
+                    if isinstance(scores[fold][key][subkey], dict):
+                        if subkey not in all_scores[key]:
+                            all_scores[key][subkey] = {}
+                        for metric in scores[fold][key][subkey]:
+                            if metric not in all_scores[key][subkey]:
+                                all_scores[key][subkey][metric] = []
+                            all_scores[key][subkey][metric].append(scores[fold][key][subkey][metric])
+                    else:
+                        if subkey not in all_scores[key]:
+                            all_scores[key][subkey] = []
+                        all_scores[key][subkey].append(scores[fold][key][subkey])
             else:
                 if key not in all_scores:
                     all_scores[key] = []
@@ -597,10 +726,18 @@ def compute_mean_results(scores: dict) -> dict:
         if isinstance(all_scores[key], dict):
             mean_scores[key] = {}
             for subkey in all_scores[key]:
-                mean_scores[key][subkey] = {
-                    "mean": np.mean(all_scores[key][subkey]),
-                    "std": np.std(all_scores[key][subkey])
-                }
+                if isinstance(all_scores[key][subkey], dict):
+                    mean_scores[key][subkey] = {}
+                    for metric in all_scores[key][subkey]:
+                        mean_scores[key][subkey][metric] = {
+                            "mean": np.mean(all_scores[key][subkey][metric]),
+                            "std": np.std(all_scores[key][subkey][metric])
+                        }
+                else:
+                    mean_scores[key][subkey] = {
+                        "mean": np.mean(all_scores[key][subkey]),
+                        "std": np.std(all_scores[key][subkey])
+                    }
         else:
             mean_scores[key] = {
                 "mean": np.mean(all_scores[key]),
@@ -667,20 +804,32 @@ def main_generic(original_df_path,
         # classify top and bottom n
         classified_test_n = classify_top_bottom_n(test_df_probas, top_n_classif, positive_case=pos_case, negative_case=neg_case)
 
+        # classify top
+        classified_test_top = classify_top_threshold(test_df_probas, n_to_accept, prop_to_reject=0.2, positive_case=pos_case, negative_case=neg_case)
+
         # compute confusion matrices
         conf_matrix_all = compute_confusion_matrix(y_test, classified_test_all, positive_case=pos_case, negative_case=neg_case)
         conf_matrix_n = compute_confusion_matrix(y_test, classified_test_n, positive_case=pos_case, negative_case=neg_case)
+        conf_matrix_top = compute_confusion_matrix(y_test, classified_test_top, positive_case=pos_case, negative_case=neg_case)
 
         # compute metrics
         acc_all = compute_accuracy(conf_matrix_all)
         prec_all = compute_precision(conf_matrix_all)
         rec_all = compute_recall(conf_matrix_all)
         f1_all = compute_f1_score(conf_matrix_all)
+        bcr_all = compute_balanced_accuracy(conf_matrix_all)
 
         acc_n = compute_accuracy(conf_matrix_n)
         prec_n = compute_precision(conf_matrix_n)
         rec_n = compute_recall(conf_matrix_n)
         f1_n = compute_f1_score(conf_matrix_n)
+        bcr_n = compute_balanced_accuracy(conf_matrix_n)
+
+        acc_top = compute_accuracy(conf_matrix_top)
+        prec_top = compute_precision(conf_matrix_top)
+        rec_top = compute_recall(conf_matrix_top)
+        f1_top = compute_f1_score(conf_matrix_top)
+        bcr_top = compute_balanced_accuracy(conf_matrix_top)
 
         y_test = {str(int(k)): "positive" if v == pos_case else "negative" for k, v in y_test.items()}        
         baseline_llm = compute_baseline_llm(generated_json_test, y_test, positive="positive", negative="negative")
@@ -692,14 +841,24 @@ def main_generic(original_df_path,
                 "accuracy": acc_all,
                 "precision": prec_all,
                 "recall": rec_all,
-                "f1_score": f1_all
+                "f1_score": f1_all,
+                "balanced_accuracy": bcr_all
             },
             "top_bottom_n": {
                 "n_classified": top_n_classif * 2,
                 "accuracy": acc_n,
                 "precision": prec_n,
                 "recall": rec_n,
-                "f1_score": f1_n
+                "f1_score": f1_n,
+                "balanced_accuracy": bcr_n
+            },
+            "top_threshold": {
+                "n_classified": n_to_accept,
+                "accuracy": acc_top,
+                "precision": prec_top,
+                "recall": rec_top,
+                "f1_score": f1_top,
+                "balanced_accuracy": bcr_top
             },
             "baseline_llm": baseline_llm
         }
@@ -816,6 +975,10 @@ def main(original_papers_path: str,
 
         test_df_probas, log_reg = compute_log_regression(train_df, y_train, test_df, ids_test, show_feat_importance=show_feat_importance)
 
+        with open(f"log_reg_iclr25_all_fold_{fold}.pkl", "wb") as f:
+            import pickle
+            pickle.dump(log_reg, f)
+
         # get train acc
         # train_predictions = log_reg.predict(train_df)
         # train_acc = np.mean(train_predictions == y_train.map({"accepted": 1, "rejected": 0}).to_numpy())
@@ -827,6 +990,8 @@ def main(original_papers_path: str,
 
         # get rankings
         ranked_generated = get_ranking_generated(test_df_probas)
+        test_df_probas = test_df_probas.sort_values(by="probas", ascending=True).reset_index(drop=True)
+        test_df_probas.to_csv(f"ranked_generated_iclr25_all_fold_{fold}.csv", index=False)
         ranked_original = get_ranking_original(original_ranking, ranked_generated)
 
         # if fold == 1:
@@ -856,51 +1021,82 @@ def main(original_papers_path: str,
         if threshold_classif is None:
             threshold_classif = y_train.value_counts(normalize=True).get("accepted", 0)
         n_papers_to_accept = int(threshold_classif * len(test_df_probas))
+        print(f"Classifying top {n_papers_to_accept} papers as accepted based on threshold_classif = {threshold_classif:.2f}...")
         classified_test_all = classify_all(test_df_probas, n_papers_to_accept)
         
         # classify top and bottom n papers
         classified_test_n = classify_top_bottom_n(test_df_probas, top_n_classif)
 
+        # classify top with threshold
+        classified_test_threshold = classify_top_threshold(test_df_probas, n_papers_to_accept, prop_to_reject=0.2)
+        n_classif_threshold = sum(1 for v in classified_test_threshold.values() if v != "unclassified")
+
+        # get ids classified in each case
+        ids_classified_n = [paper_id for paper_id, decision in classified_test_n.items() if decision != "unclassified"]
+        ids_classified_threshold = [paper_id for paper_id, decision in classified_test_threshold.items() if decision != "unclassified"]
+
         # compute confusion matrices
-        conf_matrix_all = compute_confusion_matrix(y_test, classified_test_all)
-        conf_matrix_n = compute_confusion_matrix(y_test, classified_test_n)
+        conf_matrix_all =   compute_confusion_matrix(y_test, classified_test_all)
+        conf_matrix_n   =   compute_confusion_matrix(y_test, classified_test_n)
+        conf_matrix_top =   compute_confusion_matrix(y_test, classified_test_threshold)
 
         # compute metrics
-        acc_all = compute_accuracy(conf_matrix_all)
-        prec_all = compute_precision(conf_matrix_all)
-        rec_all = compute_recall(conf_matrix_all)
-        f1_all = compute_f1_score(conf_matrix_all)
+        acc_all     = compute_accuracy(conf_matrix_all)
+        prec_all    = compute_precision(conf_matrix_all)
+        rec_all     = compute_recall(conf_matrix_all)
+        f1_all      = compute_f1_score(conf_matrix_all)
+        bcr_all     = compute_balanced_accuracy(conf_matrix_all)
 
-        acc_n = compute_accuracy(conf_matrix_n)
-        prec_n = compute_precision(conf_matrix_n)
-        rec_n = compute_recall(conf_matrix_n)
-        f1_n = compute_f1_score(conf_matrix_n)
+        acc_n       = compute_accuracy(conf_matrix_n)
+        prec_n      = compute_precision(conf_matrix_n)
+        rec_n       = compute_recall(conf_matrix_n)
+        f1_n        = compute_f1_score(conf_matrix_n)
+        bcr_n       = compute_balanced_accuracy(conf_matrix_n)
+
+        acc_top     = compute_accuracy(conf_matrix_top)
+        prec_top    = compute_precision(conf_matrix_top)
+        rec_top     = compute_recall(conf_matrix_top)
+        f1_top      = compute_f1_score(conf_matrix_top)
+        bcr_top     = compute_balanced_accuracy(conf_matrix_top)
 
         # baselines
         baseline_all_rejected = compute_baseline_all_rejected(y_test)
         baseline_random = compute_baseline_random(y_test, threshold_classif)
         if generated_json_test is not None:
-            baseline_llm = compute_baseline_llm(generated_json_test, y_test)
+            baseline_llm = compute_baseline_llm(generated_json_test,
+                                                y_test,
+                                                ids_n=ids_classified_n,
+                                                ids_threshold=ids_classified_threshold)
 
         scores[fold] = {
             "spearman_correlation": spearman_coef,
             "auc_score": auc_score,
             "all": {
-                "n_papers_classified": len(classified_test_all),
-                "accuracy": acc_all,
-                "precision": prec_all,
-                "recall": rec_all,
-                "f1_score": f1_all,
+                "n_papers_classified":  len(classified_test_all),
+                "accuracy":             acc_all,
+                "precision":            prec_all,
+                "recall":               rec_all,
+                "f1_score":             f1_all,
+                "balanced_accuracy":    bcr_all
             },
             "top_bottom_n": {
-                "n_papers_classified": 2 * top_n_classif,
-                "accuracy": acc_n,
-                "precision": prec_n,
-                "recall": rec_n,
-                "f1_score": f1_n,
+                "n_papers_classified":  2 * top_n_classif,
+                "accuracy":             acc_n,
+                "precision":            prec_n,
+                "recall":               rec_n,
+                "f1_score":             f1_n,
+                "balanced_accuracy":    bcr_n
             },
-            "baseline_all_rejected": baseline_all_rejected,
-            "baseline_random": baseline_random
+            "top_n" : {
+                "n_papers_classified":  n_classif_threshold,
+                "accuracy":             acc_top,
+                "precision":            prec_top,
+                "recall":               rec_top,
+                "f1_score":             f1_top,
+                "balanced_accuracy":    bcr_top
+            },
+            "baseline_all_rejected":    baseline_all_rejected,
+            "baseline_random":          baseline_random
         }
         if generated_json_test is not None:
             scores[fold]["baseline_llm"] = baseline_llm
@@ -908,61 +1104,76 @@ def main(original_papers_path: str,
     return scores
 
 
-def run_all_evaluations(df_files: list, conf_name: str):
+def run_all_evaluations(df_files: list, conf_name: str, llms: list = ["llama3"]):
     tests = {
-        # "2_hyp": {
-        #     "path": "grading_twice_both_handcraft_features",
-        #     "specifiers": ["", "_accepted", "_rejected"]
-        # },
-        # "critic": {
-        #     "path": "grading_critic_handcraft_features",
-        #     "specifiers": ["_critic", "_reviewer"]
-        # },
+        "2_hyp": {
+            "path": "grading_twice_both_handcraft_features",
+            "specifiers": ["", "_accepted", "_rejected"]
+        },
+        "critic": {
+            "path": "grading_critic_handcraft_features",
+            "specifiers": ["_critic", "_reviewer"]
+        },
         "direct": {
-            "path": "grading_direct_handcraft_features_injection",
+            "path": "grading_direct_handcraft_features",
             "specifiers": [""]
         }
     }
 
-    if not os.path.exists(f"evaluations/{conf_name}/"):
-        os.makedirs(f"evaluations/{conf_name}/")
+    for llm_name in llms:
 
-    for df_name in df_files:
-        if "strong" in df_name:
-            if not "ICLR" in conf_name:
-                df_case = "very_strong_"
-            else:
-                df_case = "strong_"
+        # special case for llama as it is our base model
+        conf_path = None
+        if llm_name == "llama3":
+            conf_path = conf_name
         else:
-            df_case = ""
+            conf_path = f"{llm_name}/{conf_name}"
 
-        df_all_papers = pd.read_csv(df_name)
-        top_n_classif = int(len(df_all_papers) * 0.3 * 0.3 // 2)
-        print(f"Using top_n_classif = {top_n_classif} for dataset {df_name}")
+        if not os.path.exists(f"evaluations/{conf_name}/"):
+            os.makedirs(f"evaluations/{conf_name}/")
 
-        for test in tests:
-            for specifier in tests[test]["specifiers"]:
-                print(f"Evaluating {df_case}{test}{specifier}...")
-                test_name = tests[test]["path"]
-                scores = main(
-                    original_papers_path=df_name,
-                    generated_papers_path=f"results/gpt5-mini/{conf_name}/{df_case}{test_name}/table_generated",
-                    top_n_classif=top_n_classif,
-                    file_specifier=specifier,
-                    n_folds=3,
-                    print_rankings=False,
-                    show_feat_importance=False
-                ) 
-                mean_scores = compute_mean_results(scores)
+        for df_name in df_files:
+            if "strong" in df_name:
+                if not "ICLR" in conf_name:
+                    df_case = "very_strong_"
+                else:
+                    df_case = "strong_"
+            elif 'soft' in df_name:
+                df_case = "soft_"
+            else:
+                df_case = ""
 
-                save_filename = f"evaluations/gpt5-mini/{conf_name}/{df_case}{test_name}{specifier}.json"
-                with open(save_filename, "w") as f:
-                    json.dump({
-                        "folds": scores,
-                        "mean_scores": mean_scores
-                    }, f, indent=4)
-                print(f"    saved at {save_filename}")
-                print("--"*20)
+            df_all_papers = pd.read_csv(df_name)
+            top_n_classif = int(len(df_all_papers) * 0.3 * 0.3 // 2)
+            print(f"Using top_n_classif = {top_n_classif} for dataset {df_name}")
+
+            for test in tests:
+                for specifier in tests[test]["specifiers"]:
+                    print(f"Evaluating {df_case}{test}{specifier}...")
+                    test_name = tests[test]["path"]
+                    scores = main(
+                        original_papers_path=df_name,
+                        generated_papers_path=f"results/{conf_path}/{df_case}{test_name}/table_generated",
+                        top_n_classif=top_n_classif,
+                        file_specifier=specifier,
+                        n_folds=3,
+                        print_rankings=False,
+                        show_feat_importance=False
+                    ) 
+                    mean_scores = compute_mean_results(scores)
+
+                    if llm_name == "llama3":
+                        save_filename = f"evaluations/{conf_name}/{df_case}{test_name}{specifier}.json"
+                    else:
+                        save_filename = f"evaluations/{conf_name}/{df_case}{test_name}{specifier}_{llm_name}.json"
+
+                    with open(save_filename, "w") as f:
+                        json.dump({
+                            "folds": scores,
+                            "mean_scores": mean_scores
+                        }, f, indent=4)
+                    print(f"    saved at {save_filename}")
+
 
 
 def run_all_evaluations_train_test(df_files_train: list, df_files_test: list, save_name: str,conf_name_train: str, conf_name_test: str, top_n_classif: int = 50):
@@ -1041,19 +1252,25 @@ if __name__ == "__main__":
     # df_files = ["iclr25_papers.csv", "iclr25_papers_strong.csv"]
     # conf_name = "ICLR 2025"
 
+    # df_files = ["iclr26_papers_strong.csv", "iclr26_papers.csv", "iclr26_papers_soft.csv"]
+    # conf_name = "ICLR 2026"
+
     # df_files = ["iclr25_papers_strong.csv"]
     # conf_name = "ICLR 2025"
 
+    # llms = ["phi4", "qwen3", "llama3"]
+    # llms = ["llama3"]
 
-    # run_all_evaluations(df_files, conf_name)
+
+    # run_all_evaluations(df_files, conf_name, llms)
 
 
-    # df_files_train = ["iclr24_papers.csv", "iclr24_papers_strong.csv"]
-    # df_files_test = ["iclr25_papers.csv", "iclr25_papers_strong.csv"]
-    # conf_name_train = "ICLR 2024"
-    # conf_name_test = "ICLR 2025"
-    # save_name = "ICLR 24-25"
-    # run_all_evaluations_train_test(df_files_train, df_files_test, save_name, conf_name_train, conf_name_test, top_n_classif=45)
+    df_files_train = ["iclr24_papers.csv", "iclr24_papers_strong.csv"]
+    df_files_test = ["iclr25_papers.csv", "iclr25_papers_strong.csv"]
+    conf_name_train = "ICLR 2024"
+    conf_name_test = "ICLR 2025"
+    save_name = "ICLR 24-25"
+    run_all_evaluations_train_test(df_files_train, df_files_test, save_name, conf_name_train, conf_name_test, top_n_classif=45)
 
 
 
@@ -1117,26 +1334,32 @@ if __name__ == "__main__":
 
     ### SINGLE GENERIC CLASSIF ###
 
-    path_original_df = "rotten_tomatoes_movie_reviews.csv"
-    path_gen_tables = "results/rotten_tomatoes/grading_direct_handcraft_features/table_generated"
-    top_n_classif = 500
-    file_specifier = ""
-    column_label_name = "label"
-    mapping_label = {1: 1, 0: 0}
+    # path_original_df = "rotten_tomatoes_movie_reviews.csv"
+    # path_original_df = "yelp_reviews.csv"
+    # data_name = "rotten_tomatoes"
+    # data_name = "yelp_reviews"
 
-    scores = main_generic(
-        original_df_path=path_original_df,
-        generated_df_path=path_gen_tables,
-        n_folds=3,
-        top_n_classif=top_n_classif,
-        column_label_name=column_label_name,
-        mapping_label=mapping_label,
-        file_specifier=file_specifier,
-        threshold_classif=None,
-        show_ranking=True,
-    )
+    # test_name = "direct"
+    # file_specifier = ""
 
-    mean_scores = compute_mean_results(scores)
+    # top_n_classif = 500
+    # path_gen_tables = f"results/{data_name}/grading_{test_name}_handcraft_features/table_generated"
+    # column_label_name = "label"
+    # mapping_label = {1: 1, 0: 0}
+
+    # scores = main_generic(
+    #     original_df_path=path_original_df,
+    #     generated_df_path=path_gen_tables,
+    #     n_folds=3,
+    #     top_n_classif=top_n_classif,
+    #     column_label_name=column_label_name,
+    #     mapping_label=mapping_label,
+    #     file_specifier=file_specifier,
+    #     threshold_classif=None,
+    #     show_ranking=True,
+    # )
+
+    # mean_scores = compute_mean_results(scores)
 
     # print("\n\n")
     # print("---"*20)
@@ -1151,11 +1374,12 @@ if __name__ == "__main__":
     # print("Mean scores")
     # print(json.dumps(mean_scores, indent=4))
 
-    with open(f"evaluations/rotten_tomatoes/grading_direct_handcraft_features{file_specifier}.json", "w") as f:
-        json.dump({
-            "folds": scores,
-            "mean_scores": mean_scores
-        }, f, indent=4)
+    # with open(f"evaluations/{data_name}/grading_{test_name}_handcraft_features{file_specifier}.json", "w") as f:
+    #     json.dump({
+    #         "folds": scores,
+    #         "mean_scores": mean_scores
+    #     }, f, indent=4)
+    # print(f"saved at evaluations/{data_name}/grading_{test_name}_handcraft_features{file_specifier}.json")
 
 
 

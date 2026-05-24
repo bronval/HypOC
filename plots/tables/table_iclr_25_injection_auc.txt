@@ -1,0 +1,8 @@
+\begin{tabular}{ll|cccc|cc}
+& & \multicolumn{4}{c}{x = 15\%} & \\
+& & \textbf{Bal. Acc.} & \textbf{Prec.} & \textbf{Rec.} & \textbf{F1} & \textbf{Spearman} & \textbf{AUC} \\
+\hline
+\multirow{3}{*}{\rotatebox[origin=c]{90}{ICLR 2025}} & 2 Hyp. (Inj.) & \textbf{0.79} {\tiny $\pm$ {0.08} } & \textbf{0.64} {\tiny $\pm$ {0.09} } & \textbf{0.87} {\tiny $\pm$ {0.11} } & \textbf{0.74} {\tiny $\pm$ {0.10} } & \textbf{0.37} {\tiny $\pm$ {0.06} } & \textbf{0.73} {\tiny $\pm$ {0.05} }\\
+ & Judge (Inj.) & 0.73 {\tiny $\pm$ {0.02} } & 0.55 {\tiny $\pm$ {0.04} } & 0.80 {\tiny $\pm$ {0.02} } & 0.65 {\tiny $\pm$ {0.03} } & 0.27 {\tiny $\pm$ {0.02} } & 0.66 {\tiny $\pm$ {0.01} }\\
+ & Direct (Inj.) & 0.66 {\tiny $\pm$ {0.01} } & 0.50 {\tiny $\pm$ {0.04} } & 0.71 {\tiny $\pm$ {0.01} } & 0.58 {\tiny $\pm$ {0.03} } & 0.19 {\tiny $\pm$ {0.04} } & 0.63 {\tiny $\pm$ {0.02} }\\
+\end{tabular}

@@ -8,35 +8,66 @@
                 "accuracy": 0.7033639143730887,
                 "precision": 0.8099173553719008,
                 "recall": 0.7935222672064778,
-                "f1_score": 0.801635991820041
+                "f1_score": 0.801635991820041,
+                "balanced_accuracy": 0.6092611336032389
             },
             "top_bottom_n": {
                 "n_papers_classified": 90,
                 "accuracy": 0.6222222222222222,
                 "precision": 0.8444444444444444,
                 "recall": 0.5846153846153846,
-                "f1_score": 0.6909090909090909
+                "f1_score": 0.6909090909090909,
+                "balanced_accuracy": 0.6523076923076923
+            },
+            "top_n": {
+                "n_papers_classified": 259,
+                "accuracy": 0.7799227799227799,
+                "precision": 0.8099173553719008,
+                "recall": 0.9468599033816425,
+                "f1_score": 0.8730512249443206,
+                "balanced_accuracy": 0.531122259383129
             },
             "baseline_all_rejected": {
                 "n_papers_classified": 327,
                 "accuracy": 0.24464831804281345,
                 "precision": 0.0,
                 "recall": 0.0,
-                "f1_score": 0.0
+                "f1_score": 0.0,
+                "balanced_accuracy": 0.5
             },
             "baseline_random": {
                 "n_papers_classified": 327,
                 "accuracy": 0.6085626911314985,
                 "precision": 0.7428571428571429,
                 "recall": 0.7368421052631579,
-                "f1_score": 0.7398373983739838
+                "f1_score": 0.7398373983739838,
+                "balanced_accuracy": 0.47467105263157894
             },
             "baseline_llm": {
-                "n_papers_classified": 327,
-                "accuracy": 0.7553516819571865,
-                "precision": 0.7553516819571865,
-                "recall": 1.0,
-                "f1_score": 0.8606271777003485
+                "all": {
+                    "n_classified": 327,
+                    "accuracy": 0.7553516819571865,
+                    "precision": 0.7553516819571865,
+                    "recall": 1.0,
+                    "f1_score": 0.8606271777003485,
+                    "balanced_accuracy": 0.5
+                },
+                "top_bottom_n": {
+                    "n_classified": 90,
+                    "accuracy": 0.7222222222222222,
+                    "precision": 0.7222222222222222,
+                    "recall": 1.0,
+                    "f1_score": 0.8387096774193548,
+                    "balanced_accuracy": 0.5
+                },
+                "top_n": {
+                    "n_classified": 259,
+                    "accuracy": 0.7992277992277992,
+                    "precision": 0.7992277992277992,
+                    "recall": 1.0,
+                    "f1_score": 0.8884120171673819,
+                    "balanced_accuracy": 0.5
+                }
             }
         },
         "1": {
@@ -47,35 +78,66 @@
                 "accuracy": 0.7220543806646526,
                 "precision": 0.8081632653061225,
                 "recall": 0.8148148148148148,
-                "f1_score": 0.8114754098360656
+                "f1_score": 0.8114754098360656,
+                "balanced_accuracy": 0.6403619528619529
             },
             "top_bottom_n": {
                 "n_papers_classified": 90,
                 "accuracy": 0.7333333333333333,
                 "precision": 0.8666666666666667,
                 "recall": 0.6842105263157895,
-                "f1_score": 0.7647058823529413
+                "f1_score": 0.7647058823529413,
+                "balanced_accuracy": 0.7511961722488039
+            },
+            "top_n": {
+                "n_papers_classified": 262,
+                "accuracy": 0.767175572519084,
+                "precision": 0.8081632653061225,
+                "recall": 0.9339622641509434,
+                "f1_score": 0.8665207877461707,
+                "balanced_accuracy": 0.4969811320754717
             },
             "baseline_all_rejected": {
                 "n_papers_classified": 331,
                 "accuracy": 0.26586102719033233,
                 "precision": 0.0,
                 "recall": 0.0,
-                "f1_score": 0.0
+                "f1_score": 0.0,
+                "balanced_accuracy": 0.5
             },
             "baseline_random": {
                 "n_papers_classified": 331,
                 "accuracy": 0.6193353474320241,
                 "precision": 0.7349397590361446,
                 "recall": 0.7530864197530864,
-                "f1_score": 0.7439024390243902
+                "f1_score": 0.7439024390243902,
+                "balanced_accuracy": 0.5015432098765432
             },
             "baseline_llm": {
-                "n_papers_classified": 331,
-                "accuracy": 0.7341389728096677,
-                "precision": 0.7341389728096677,
-                "recall": 1.0,
-                "f1_score": 0.8466898954703833
+                "all": {
+                    "n_classified": 331,
+                    "accuracy": 0.7341389728096677,
+                    "precision": 0.7341389728096677,
+                    "recall": 1.0,
+                    "f1_score": 0.8466898954703833,
+                    "balanced_accuracy": 0.5
+                },
+                "top_bottom_n": {
+                    "n_classified": 90,
+                    "accuracy": 0.6333333333333333,
+                    "precision": 0.6333333333333333,
+                    "recall": 1.0,
+                    "f1_score": 0.7755102040816326,
+                    "balanced_accuracy": 0.5
+                },
+                "top_n": {
+                    "n_classified": 262,
+                    "accuracy": 0.8091603053435115,
+                    "precision": 0.8091603053435115,
+                    "recall": 1.0,
+                    "f1_score": 0.8945147679324894,
+                    "balanced_accuracy": 0.5
+                }
             }
         },
         "2": {
@@ -86,35 +148,66 @@
                 "accuracy": 0.7220543806646526,
                 "precision": 0.8204081632653061,
                 "recall": 0.8072289156626506,
-                "f1_score": 0.813765182186235
+                "f1_score": 0.813765182186235,
+                "balanced_accuracy": 0.635321774904496
             },
             "top_bottom_n": {
                 "n_papers_classified": 90,
                 "accuracy": 0.6333333333333333,
                 "precision": 0.8222222222222222,
                 "recall": 0.5967741935483871,
-                "f1_score": 0.6915887850467289
+                "f1_score": 0.6915887850467289,
+                "balanced_accuracy": 0.6555299539170507
+            },
+            "top_n": {
+                "n_papers_classified": 262,
+                "accuracy": 0.8015267175572519,
+                "precision": 0.8204081632653061,
+                "recall": 0.9617224880382775,
+                "f1_score": 0.8854625550660794,
+                "balanced_accuracy": 0.5657669043964972
             },
             "baseline_all_rejected": {
                 "n_papers_classified": 331,
                 "accuracy": 0.24773413897280966,
                 "precision": 0.0,
                 "recall": 0.0,
-                "f1_score": 0.0
+                "f1_score": 0.0,
+                "balanced_accuracy": 0.5
             },
             "baseline_random": {
                 "n_papers_classified": 331,
                 "accuracy": 0.6193353474320241,
                 "precision": 0.7469879518072289,
                 "recall": 0.7469879518072289,
-                "f1_score": 0.7469879518072289
+                "f1_score": 0.7469879518072289,
+                "balanced_accuracy": 0.4893476344401998
             },
             "baseline_llm": {
-                "n_papers_classified": 331,
-                "accuracy": 0.7522658610271903,
-                "precision": 0.7522658610271903,
-                "recall": 1.0,
-                "f1_score": 0.8586206896551724
+                "all": {
+                    "n_classified": 331,
+                    "accuracy": 0.7522658610271903,
+                    "precision": 0.7522658610271903,
+                    "recall": 1.0,
+                    "f1_score": 0.8586206896551724,
+                    "balanced_accuracy": 0.5
+                },
+                "top_bottom_n": {
+                    "n_classified": 90,
+                    "accuracy": 0.6888888888888889,
+                    "precision": 0.6888888888888889,
+                    "recall": 1.0,
+                    "f1_score": 0.8157894736842105,
+                    "balanced_accuracy": 0.5
+                },
+                "top_n": {
+                    "n_classified": 262,
+                    "accuracy": 0.7977099236641222,
+                    "precision": 0.7977099236641222,
+                    "recall": 1.0,
+                    "f1_score": 0.8874734607218684,
+                    "balanced_accuracy": 0.5
+                }
             }
         }
     },
@@ -147,6 +240,10 @@
             "f1_score": {
                 "mean": 0.8089588612807805,
                 "std": 0.005261753649888586
+            },
+            "balanced_accuracy": {
+                "mean": 0.6283149537898959,
+                "std": 0.013629304121140433
             }
         },
         "top_bottom_n": {
@@ -169,6 +266,36 @@
             "f1_score": {
                 "mean": 0.7157345861029204,
                 "std": 0.03462904742491648
+            },
+            "balanced_accuracy": {
+                "mean": 0.686344606157849,
+                "std": 0.045875846664716766
+            }
+        },
+        "top_n": {
+            "n_papers_classified": {
+                "mean": 261.0,
+                "std": 1.4142135623730951
+            },
+            "accuracy": {
+                "mean": 0.7828750233330385,
+                "std": 0.01417831906405867
+            },
+            "precision": {
+                "mean": 0.8128295946477765,
+                "std": 0.005406492067115192
+            },
+            "recall": {
+                "mean": 0.9475148851902878,
+                "std": 0.0113425234830694
+            },
+            "f1_score": {
+                "mean": 0.8750115225855235,
+                "std": 0.007856195535243495
+            },
+            "balanced_accuracy": {
+                "mean": 0.531290098618366,
+                "std": 0.028081924743586166
             }
         },
         "baseline_all_rejected": {
@@ -190,6 +317,10 @@
             },
             "f1_score": {
                 "mean": 0.0,
+                "std": 0.0
+            },
+            "balanced_accuracy": {
+                "mean": 0.5,
                 "std": 0.0
             }
         },
@@ -213,28 +344,90 @@
             "f1_score": {
                 "mean": 0.743575929735201,
                 "std": 0.002928316904226559
+            },
+            "balanced_accuracy": {
+                "mean": 0.4885206323161073,
+                "std": 0.010986086902212927
             }
         },
         "baseline_llm": {
-            "n_papers_classified": {
-                "mean": 329.6666666666667,
-                "std": 1.8856180831641267
+            "all": {
+                "n_classified": {
+                    "mean": 329.6666666666667,
+                    "std": 1.8856180831641267
+                },
+                "accuracy": {
+                    "mean": 0.7472521719313482,
+                    "std": 0.009357619572898226
+                },
+                "precision": {
+                    "mean": 0.7472521719313482,
+                    "std": 0.009357619572898226
+                },
+                "recall": {
+                    "mean": 1.0,
+                    "std": 0.0
+                },
+                "f1_score": {
+                    "mean": 0.8553125876086347,
+                    "std": 0.006151943506034252
+                },
+                "balanced_accuracy": {
+                    "mean": 0.5,
+                    "std": 0.0
+                }
             },
-            "accuracy": {
-                "mean": 0.7472521719313482,
-                "std": 0.009357619572898226
+            "top_bottom_n": {
+                "n_classified": {
+                    "mean": 90.0,
+                    "std": 0.0
+                },
+                "accuracy": {
+                    "mean": 0.6814814814814815,
+                    "std": 0.036664796061524695
+                },
+                "precision": {
+                    "mean": 0.6814814814814815,
+                    "std": 0.036664796061524695
+                },
+                "recall": {
+                    "mean": 1.0,
+                    "std": 0.0
+                },
+                "f1_score": {
+                    "mean": 0.8100031183950659,
+                    "std": 0.026123486089347787
+                },
+                "balanced_accuracy": {
+                    "mean": 0.5,
+                    "std": 0.0
+                }
             },
-            "precision": {
-                "mean": 0.7472521719313482,
-                "std": 0.009357619572898226
-            },
-            "recall": {
-                "mean": 1.0,
-                "std": 0.0
-            },
-            "f1_score": {
-                "mean": 0.8553125876086347,
-                "std": 0.006151943506034252
+            "top_n": {
+                "n_classified": {
+                    "mean": 261.0,
+                    "std": 1.4142135623730951
+                },
+                "accuracy": {
+                    "mean": 0.8020326760784776,
+                    "std": 0.005077946485311242
+                },
+                "precision": {
+                    "mean": 0.8020326760784776,
+                    "std": 0.005077946485311242
+                },
+                "recall": {
+                    "mean": 1.0,
+                    "std": 0.0
+                },
+                "f1_score": {
+                    "mean": 0.8901334152739132,
+                    "std": 0.003121688687175907
+                },
+                "balanced_accuracy": {
+                    "mean": 0.5,
+                    "std": 0.0
+                }
             }
         }
     }

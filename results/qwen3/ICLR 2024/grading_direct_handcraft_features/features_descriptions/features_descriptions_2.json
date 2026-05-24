@@ -1,0 +1,15 @@
+{
+    "Novelty": "evaluates how novel the paper's contribution is to the existing literature for the related domain",
+    "Soundness": "evaluates how sound the paper's contribution is according to the presented arguments and motivations",
+    "Presentation": "evaluates the writing quality of the paper, including the quality of the sentences, the quality of the language, and its readability",
+    "Contribution": "evaluates the overall quality of the contributions proposed by the papers",
+    "Impact": "evaluates the potential impact the paper may have for the related domain",
+    "Introduction": "evaluates the quality of the introduction section of the paper",
+    "Related work": "evaluates the quality of the related works or background section of the paper",
+    "Setup": "evaluates the setup used to perform the experiments presented in the paper",
+    "Results": "evaluates the results section of the paper, regarding the number of results, the quality of the results, and how good the results are compared to the literature",
+    "Comparisons": "evaluates the number of comparisons to methods from the literature and the quality of these comparisons",
+    "Limitations": "evaluates the limitations of the proposed approach",
+    "Reproducibility": "evaluates to which extend the contribution and the results are reproducible",
+    "References": "evaluates the number of cited papers and how relevant they are for this paper"
+}
