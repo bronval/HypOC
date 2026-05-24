@@ -1,13 +1,12 @@
 # HypOC: Hypothetical Output Conditioned Prompting for Classification
 ---
-This repository contains the implementation and results for the HypOC paper submitted at IJCAI 2026.
+This repository contains the implementation and results for the HypOC paper submitted at EMNLP 2026.
 
 ---
 
 ## Folders:
 
 - evaluations: contains all the metrics for each case of each conference presented in the paper
-- conf_papers: contains the pdf of the papers submitted at the conference "conf"
 - plots: contains all the plots created from the evaluations and presented in the paper
 - results: contains all the generated scores for each case of each conference
 
