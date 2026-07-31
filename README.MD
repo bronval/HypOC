@@ -1,6 +1,6 @@
 # HypOC: Hypothetical Output Conditioned Prompting for Classification
 ---
-This repository contains the implementation and results for the HypOC paper submitted at EMNLP 2026.
+This repository contains the implementation and results for the HypOC paper submitted at the ARR cycle August 2026.
 
 ---
 
