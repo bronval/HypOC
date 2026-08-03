@@ -10,7 +10,7 @@ from sklearn.preprocessing import StandardScaler
 from utils import prepare_df
 from evaluation import compute_log_regression, get_ranking_generated, classify_all, classify_top_bottom_n, compute_confusion_matrix
 import os
-from sklearn.linear_model import LogisticRegression
+from sklearn.linear_model import LogisticRegression, Lasso
 import pickle
 import seaborn as sns
 
@@ -71,7 +71,7 @@ def plot_pca_sycophancy(path_conf="results/ICLR 2025", strong=False, fold=0, llm
     plt.figure(figsize=(cm_to_inch(12), cm_to_inch(8)))
     plt.scatter(pca_hyp_accepted[:, 0], pca_hyp_accepted[:, 1], color=COLOR_ACCEPT, alpha=0.5, label="Hyp. Accept", marker="o")
     plt.scatter(pca_hyp_rejected[:, 0], pca_hyp_rejected[:, 1], color=COLOR_REJECT, alpha=0.5, label="Hyp. Reject", marker="X")
-    plt.scatter(pca_direct[:, 0], pca_direct[:, 1], color=COLOR_SYCOPHANCY, alpha=0.5, label="Direct", marker="d")
+    plt.scatter(pca_direct[:, 0], pca_direct[:, 1], color=COLOR_SYCOPHANCY, alpha=0.5, label="Naive 2-Steps", marker="d")
     plt.legend(fontsize=11)#, loc="upper left", bbox_to_anchor=(1.05, 1.05))
     plt.xticks([])
     plt.yticks([])
@@ -122,7 +122,7 @@ def plot_distrib_sycophancy(path_conf="ICLR 2025", strong=False, fold=0, llm_nam
     x = np.arange(len(means_direct)) - 0.2
     plt.bar(x + 0.0, means_hyp_accepted, width=0.2, color=COLOR_ACCEPT, alpha=0.7, label="Hyp. Accept", hatch="o")
     plt.bar(x - 0.2, means_hyp_rejected, width=0.2, color=COLOR_REJECT, alpha=0.7, label="Hyp. Reject", hatch='x')
-    plt.bar(x + 0.2, means_direct, width=0.2, color=COLOR_SYCOPHANCY, alpha=0.7, label="Direct", hatch='/')
+    plt.bar(x + 0.2, means_direct, width=0.2, color=COLOR_SYCOPHANCY, alpha=0.7, label="Naive 2-Steps", hatch='/')
     
     plt.xticks(x, df_direct.columns, rotation=80, fontsize=9)
     plt.xlabel("Features", fontsize=11)
@@ -556,6 +556,8 @@ def plot_roc_and_acc_n_classified():
 
         if test == "2 Hyp.":
             label = "HypOC"
+        elif test == "Direct":
+            label = "Naive 2-Steps"
         else:
             label = test
         
@@ -572,7 +574,7 @@ def plot_roc_and_acc_n_classified():
     # plot roc curves
     ax2.plot(df_n_twice["mean_fpr"], df_n_twice["mean_tpr"], label="2 Hyp.", color=COLOR_2_HYP, linestyle='-')
     ax2.plot(df_n_judge["mean_fpr"], df_n_judge["mean_tpr"], label="Judge", color=COLOR_META_REVIEWER, linestyle='-.')
-    ax2.plot(df_n_direct["mean_fpr"], df_n_direct["mean_tpr"], label="Direct", color=COLOR_SYCOPHANCY, linestyle=(0, (1, 1)))
+    ax2.plot(df_n_direct["mean_fpr"], df_n_direct["mean_tpr"], label="Naive 2-Steps", color=COLOR_SYCOPHANCY, linestyle=(0, (1, 1)))
     ax2.plot([0, 1], [0, 1], linestyle=(0, (3, 10, 1, 10, 1, 10)), color="gray", alpha=0.75)
     ax2.grid(True, linestyle='--', alpha=0.5, linewidth=0.5)
     for spine in ax2.spines.values():
@@ -931,34 +933,53 @@ def plot_all_roc_curves(path_original_df,
 
 def plot_heatmap_scores(ranks):
     papers = pd.read_csv("iclr25_papers_strong.csv")
-    with open("ranked_generated.pkl", "rb") as f:
+    # with open("log_reg_ranked_generated_iclr25_strong_negativeFalse_centered_fold_0.pkl", "rb") as f:
+    with open("lasso_ranked_generated_iclr25_strong_negativeTrue_centered_fold_0.pkl", "rb") as f:
         ranking = pickle.load(f)
     rev_ranking = {v: k for k, v in ranking.items()}
 
-    with open("log_reg_model.pkl", "rb") as f:
-        log_reg_model : LogisticRegression = pickle.load(f)
-    coefs = log_reg_model.coef_[0]
+    # with open("log_reg_iclr25_strong_negativeFalse_centered_fold_0.pkl", "rb") as f:
+    #     log_reg_model : LogisticRegression = pickle.load(f)
+    #     coefs = log_reg_model.coef_[0]
 
-    with open("scaler.pkl", "rb") as f:
+    with open("lasso_iclr25_strong_negativeTrue_centered_fold_0.pkl", "rb") as f:
+        log_reg_model : Lasso = pickle.load(f)
+        coefs = log_reg_model.coef_
+
+    with open("scaler_iclr25_strong_negativeTrue_centered_fold_0.pkl", "rb") as f:
         scaler = pickle.load(f)
     
-    scores = pd.read_csv("results/ICLR 2025/strong_grading_twice_both_handcraft_features/table_generated_test/table_generated_test_1.csv")
+    scores = pd.read_csv("results/ICLR 2025/strong_grading_twice_both_handcraft_features/table_generated_test/table_generated_test_0.csv")
     ids = [rev_ranking[r] for r in ranks]
+
+    idx_negative_cols = [i for i, col in enumerate(scores.columns) if col.endswith("_rejected")]
 
     ## to show the actual values used in the classification decision
     data = []
+    scores_papers = []
     for idp in ids:
-        row = scores[scores["id"] == idp].iloc[0]
+        row = scores[scores["id"] == idp].iloc[0]           # note: this is for log reg, should be adapted for lasso
         values = row.drop(labels=["id"]).to_list()
+        scores_papers.append(values)
         values = scaler.transform([values])[0]
         feat_scores = []
         for i in range(len(values)):
+            # val = values[i] * abs(coefs[i])
             val = values[i] * coefs[i]
-            val = 1 / (1 + np.exp(-val))
+
+            # if i in idx_negative_cols:
+            #     val = -val
+
+            # if coefs[i] < 0:
+            #     val = -val
+
+            # val = 1 / (1 + np.exp(-val))
             feat_scores.append(val)
         data.append(feat_scores)
     data = np.array(data)
     ylabels = ranks
+
+
 
     # from sklearn.preprocessing import MinMaxScaler
     # scaler_mm = MinMaxScaler(feature_range=(-1, 1))
@@ -977,6 +998,7 @@ def plot_heatmap_scores(ranks):
     # ylabels = ranks + ["Feat. Coeff."]
 
 
+    
 
     xlabels = scores.columns[1:].to_list()
     xlabels = [lab.replace("_accepted", " +") for lab in xlabels]
@@ -986,12 +1008,13 @@ def plot_heatmap_scores(ranks):
 
     ax = sns.heatmap(
         data,
+        # annot=scores_papers,
         annot=False,
         cmap="coolwarm",
-        vmin=0.1, vmax=0.9,
+        # vmin=0.1, vmax=0.9,
         yticklabels=ylabels,
         xticklabels=xlabels,
-        cbar_kws={"ticks": np.arange(0.2, 0.81, 0.2)}
+        # cbar_kws={"ticks": np.arange(0.2, 0.81, 0.2)}
     )
 
     # increase colorbar tick label size
@@ -1009,8 +1032,12 @@ def plot_heatmap_scores(ranks):
     plt.ylabel("Paper Rank", fontsize=12)
     plt.title("")
     plt.tight_layout()
-    plt.savefig("plots/heatmap_feature_contributions.pdf", bbox_inches='tight')
-    plt.savefig("plots/heatmap_feature_contributions.png", bbox_inches='tight')
+    # plt.savefig("plots/heatmap_feature_contributions_iclr25_strong_negativeFalse_centered_fold_0_v3.pdf", bbox_inches='tight')
+    # plt.savefig("plots/heatmap_feature_contributions_iclr25_strong_negativeFalse_centered_fold_0_v3.png", bbox_inches='tight')
+    
+    plt.savefig("plots/heatmap_lasso_feature_contributions_iclr25_strong_negativeTrue_centered_fold_0.pdf", bbox_inches='tight')
+    plt.savefig("plots/heatmap_lasso_feature_contributions_iclr25_strong_negativeTrue_centered_fold_0.png", bbox_inches='tight')
+    
     plt.show()
 
 
@@ -1550,6 +1577,8 @@ if __name__ == "__main__":
 
     # plot_heatmap_scores([1, 25, 75, 150, 225, 275, 300])
 
+    # plot_heatmap_scores([1, 75, 150, 225, 300])
+
 
     # plot_distrib_feat_true_selected_all()
 
@@ -1557,21 +1586,21 @@ if __name__ == "__main__":
 
     # plot_roc_and_acc_n_classified()
 
-    # conf = "results/ICLR 2025"
-    # conf = "results/qwen3/ICLR 2025"
+    conf = "results/ICLR 2024"
+    # conf = "results/phi4/ICLR 2025"
     # conf = "results/ICLR 2026"
-    # llm_name = "qwen3"
+    llm_name = "llama3"
 
     ### SYCOPHANCY PCA ###
-    # for i in range(3):
-    #     plot_pca_sycophancy(path_conf=conf, strong=False, fold=i, llm_name=llm_name)
-    #     plot_pca_sycophancy(path_conf=conf, strong=True, fold=i, llm_name=llm_name)
+    for i in range(3):
+        plot_pca_sycophancy(path_conf=conf, strong=False, fold=i, llm_name=llm_name)
+        plot_pca_sycophancy(path_conf=conf, strong=True, fold=i, llm_name=llm_name)
 
 
     ### SYCOPHANCY DISTRIB ###
-    # for i in range(3):
-    #     plot_distrib_sycophancy(path_conf=conf, strong=False, fold=i, llm_name=llm_name)
-    #     plot_distrib_sycophancy(path_conf=conf, strong=True, fold=i, llm_name=llm_name)
+    for i in range(3):
+        plot_distrib_sycophancy(path_conf=conf, strong=False, fold=i, llm_name=llm_name)
+        plot_distrib_sycophancy(path_conf=conf, strong=True, fold=i, llm_name=llm_name)
 
 
     ### PCA WITH TRUE LABELS ###
@@ -1627,27 +1656,28 @@ if __name__ == "__main__":
 
     ### TABLE SCORES ###
     # confs = ["ICLR 2024", "ICLR 2025", "NeurIPS 2025"]
-    confs = ["ICLR 24-25"]
+    # confs = ["ICLR 24-25"]
     # # confs = ["ICLR 2025"]
     # confs = ["rotten_tomatoes", "yelp_reviews"]
-    table = table_scores(conf_names=confs,
-                         strong=False,
-                         x=15,
-                         show_all_subtests=True,
-                         metrics=["balanced_accuracy", "precision", "recall", "f1_score"],
-                         show_spearman=True,
-                         show_auc=True,
-                         baselines=["all_rejected", "llm"],
-                         cases_to_eval= ["all", "x"], #["all", "x", "top_n"],
-                         hyp_names=["accepted", "rejected"],
-                        #  hyp_names=["positive", "negative"]
-                         )
 
-    filename = f"plots/tables/table_iclr_2425_full.txt"
-    with open(filename, "w") as f:
-    # with open(f"plots/tables/table_complete_iclr2425.txt", "w") as f:
-        f.write(table)
-    print(f"Table saved to {filename}")
+    # table = table_scores(conf_names=confs,
+    #                      strong=False,
+    #                      x=15,
+    #                      show_all_subtests=True,
+    #                      metrics=["balanced_accuracy", "precision", "recall", "f1_score"],
+    #                      show_spearman=True,
+    #                      show_auc=True,
+    #                      baselines=["all_rejected", "llm"],
+    #                      cases_to_eval= ["all", "x"], #["all", "x", "top_n"],
+    #                      hyp_names=["accepted", "rejected"],
+    #                     #  hyp_names=["positive", "negative"]
+    #                      )
+
+    # filename = f"plots/tables/table_iclr_2425_full.txt"
+    # with open(filename, "w") as f:
+    #     f.write(table)
+    # print(f"Table saved to {filename}")
+
 
     ### TABLE SCORES FOR LLMS SINGLE CONF ###
     # conf_name = "ICLR 2025"
